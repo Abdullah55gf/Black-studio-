@@ -1,29 +1,203 @@
+/* BLACK STUDIO - Premium Design */
 
-/* BLACK STUDIO - Main Design */
+:root {
+    --background: #080808;
+    --surface: #111111;
+    --gold: #c5a45d;
+    --text: #f5f5f5;
+    --muted: #999999;
+}
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    scroll-behavior: smooth;
 }
 
 body {
-    background-color: #0b0b0b;
-    color: #f5f5f5;
+    background: var(--background);
+    color: var(--text);
     font-family: Arial, sans-serif;
     direction: rtl;
+    line-height: 1.8;
 }
 
-h1 {
-    color: #c5a45d;
-    text-align: center;
-    font-size: 38px;
-    margin-top: 100px;
+header {
+    min-height: 85px;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    border-bottom: 1px solid #222;
+    background: #0b0b0b;
 }
 
-p {
-    color: #aaaaaa;
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: #cccccc;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+main {
+    min-height: 620px;
+    padding: 130px 20px 100px;
     text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(ellipse at center, #1b1710 0%, #080808 65%);
+}
+
+.welcome {
+    color: var(--gold);
+    margin-bottom: 20px;
+    font-size: 17px;
+}
+
+main h1 {
+    font-size: clamp(38px, 7vw, 75px);
+    line-height: 1.4;
+    margin-bottom: 25px;
+}
+
+main h1 span {
+    color: var(--gold);
+}
+
+.description {
+    max-width: 650px;
+    color: var(--muted);
     font-size: 18px;
-    margin-top: 20px;
+    margin-bottom: 35px;
+}
+
+.main-button {
+    display: inline-block;
+    background: var(--gold);
+    color: #080808;
+    padding: 13px 30px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.main-button:hover {
+    background: #e0c17b;
+    transform: translateY(-3px);
+}
+
+section {
+    padding: 90px 8%;
+    text-align: center;
+}
+
+section h2 {
+    font-size: 35px;
+    color: var(--gold);
+    margin-bottom: 15px;
+}
+
+section > p {
+    color: var(--muted);
+    margin-bottom: 35px;
+}
+
+.service {
+    display: inline-block;
+    vertical-align: top;
+    width: 280px;
+    max-width: 100%;
+    margin: 12px;
+    padding: 30px 20px;
+    background: var(--surface);
+    border: 1px solid #292929;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.service:hover {
+    border-color: var(--gold);
+    transform: translateY(-5px);
+}
+
+.service h3 {
+    color: var(--gold);
+    margin-bottom: 12px;
+}
+
+.service p {
+    color: var(--muted);
+}
+
+#about {
+    background: #0e0e0e;
+}
+
+#about p {
+    max-width: 650px;
+    margin: auto;
+}
+
+#contact {
+    padding-top: 100px;
+    padding-bottom: 100px;
+}
+
+footer {
+    padding: 25px;
+    text-align: center;
+    border-top: 1px solid #222;
+    color: #777;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    main {
+        min-height: 550px;
+        padding: 90px 20px;
+    }
+
+    section {
+        padding: 65px 15px;
+    }
+
+    .service {
+        width: 100%;
+        margin: 12px 0;
+    }
 }
