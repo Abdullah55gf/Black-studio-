@@ -7,7 +7,7 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#080808;color:#f3f0e9;font-family:Arial,sans-serif;line-height:1.8}
-header{padding:18px 6%;border-bottom:1px solid #332b1d;display:flex;justify-content:space-between}
+header{padding:18px 6%;border-bottom:1px solid #332b1d;display:flex;justify-content:space-between;gap:12px}
 header a{color:#e4ca8b;text-decoration:none}
 main{width:min(800px,92%);margin:40px auto}
 .intro{text-align:center;margin-bottom:30px}
@@ -22,7 +22,6 @@ textarea{min-height:100px;resize:vertical}
 input:focus,select:focus,textarea:focus{outline:1px solid #c5a45d}
 button{border:0;border-radius:8px;padding:13px 22px;background:#c5a45d;color:#080808;font-weight:bold;font-size:14px;cursor:pointer}
 button.secondary{background:#292929;color:white;border:1px solid #555}
-button:disabled{opacity:.5;cursor:not-allowed}
 [hidden]{display:none!important}
 .notice{background:#211b10;border-right:3px solid #c5a45d;padding:14px;margin:18px 0;font-size:13px;color:#ddd0b3}
 .check{display:flex;gap:10px;align-items:flex-start;font-size:13px}
@@ -32,7 +31,11 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .review-line b{display:block;color:#e4ca8b;font-size:13px}
 .review-line span{white-space:pre-wrap;overflow-wrap:anywhere}
 footer{text-align:center;color:#888;font-size:12px;padding:25px}
-@media(max-width:550px){.card{padding:17px}.intro h1{font-size:27px}.actions button{width:100%}}
+@media(max-width:550px){
+.card{padding:17px}
+.intro h1{font-size:27px}
+.actions button{width:100%}
+}
 </style>
 </head>
 <body>
@@ -46,20 +49,20 @@ footer{text-align:center;color:#888;font-size:12px;padding:25px}
 <div class="intro">
 <p style="color:#c5a45d;letter-spacing:3px">START YOUR PROJECT</p>
 <h1>اطلب خدمتك</h1>
-<p>اختر نوع مشروعك، ثم أجب عن الأسئلة الخاصة به.</p>
+<p>اختر الخدمة ونوع المشروع، ثم أجب عن الأسئلة الخاصة به.</p>
 </div>
 
-<form id="orderForm">
+<form id="orderForm" novalidate>
 
 <section class="card">
 <h2>01 — معلومات العميل</h2>
 <div class="field">
 <label for="customer">اسمك *</label>
-<input id="customer" name="اسم العميل" required placeholder="اكتب اسمك">
+<input id="customer" required placeholder="اكتب اسمك">
 </div>
 <div class="field">
 <label for="discord">اسم المستخدم في Discord *</label>
-<input id="discord" name="Discord" required placeholder="username">
+<input id="discord" required placeholder="username">
 </div>
 </section>
 
@@ -69,7 +72,7 @@ footer{text-align:center;color:#888;font-size:12px;padding:25px}
 <label for="service">ما الخدمة التي تريدها؟ *</label>
 <select id="service" required>
 <option value="">اختر الخدمة</option>
-<option value="design">تصاميم Discord والهوية البصرية</option>
+<option value="design">التصميم الإبداعي</option>
 <option value="server">إنشاء وتجهيز سيرفرات Discord</option>
 <option value="bot">برمجة بوتات Discord</option>
 <option value="website">تطوير المواقع</option>
@@ -81,7 +84,7 @@ footer{text-align:center;color:#888;font-size:12px;padding:25px}
 <h2>03 — اختر تخصص الخدمة</h2>
 <div class="field">
 <label for="projectType">ما نوع المشروع الذي تريده؟ *</label>
-<select id="projectType" required>
+<select id="projectType">
 <option value="">اختر نوع المشروع</option>
 </select>
 </div>
@@ -101,7 +104,7 @@ footer{text-align:center;color:#888;font-size:12px;padding:25px}
 </div>
 
 <label class="check">
-<input type="checkbox" id="agree" required>
+<input type="checkbox" id="agree">
 <span>أؤكد أنني راجعت التفاصيل وأوافق على مراجعة الطلب وتحديد السعر قبل بدء التنفيذ.</span>
 </label>
 
@@ -109,13 +112,14 @@ footer{text-align:center;color:#888;font-size:12px;padding:25px}
 <button type="button" id="reviewButton">مراجعة الطلب</button>
 </div>
 </section>
-
 </form>
 
 <section class="card" id="reviewSection" hidden>
 <h2>05 — مراجعة الطلب</h2>
 <div id="reviewContent"></div>
-<div class="notice">هذه مراجعة داخل الصفحة فقط. لم يتم إرسال الطلب أو حفظه بعد. سيتم تفعيل الإرسال بعد ربط قاعدة البيانات.</div>
+<div class="notice">
+هذه مراجعة داخل الصفحة فقط. لم يتم إرسال الطلب أو حفظه بعد. سيتم تفعيل الإرسال بعد ربط قاعدة البيانات.
+</div>
 <button type="button" class="secondary" id="editButton">العودة للتعديل</button>
 </section>
 </main>
@@ -123,7 +127,7 @@ footer{text-align:center;color:#888;font-size:12px;padding:25px}
 <footer>BLACK STUDIO — Digital Experiences, Built with Purpose.</footer>
 
 <script>
-document.addEventListener("DOMContentLoaded", () => {
+(function(){
 
 const data = {
 design: {
@@ -156,6 +160,7 @@ design: {
 ["كم عدد التصاميم؟","text","العدد"]
 ]
 ],
+
 server: {
 "Shop Server — سيرفر متجر": [
 ["هل السيرفر جديد أم موجود؟","select",["جديد من الصفر","موجود ويحتاج إعادة تنظيم","موجود ويحتاج تطوير"]],
@@ -202,6 +207,7 @@ server: {
 ["ما الأنظمة والبوتات المطلوبة؟","textarea","اشرح المطلوب"]
 ]
 },
+
 bot: {
 "بوت متجر وطلبات": [
 ["ما وظيفة البوت؟","textarea","اشرح فكرة البوت"],
@@ -246,6 +252,7 @@ bot: {
 ["هل تحتاج لوحة تحكم؟","select",["نعم","لا","ربما"]]
 ]
 },
+
 website: {
 "موقع متجر إلكتروني": [
 ["ما المنتجات التي سيعرضها المتجر؟","textarea","اشرح المنتجات"],
@@ -290,22 +297,45 @@ website: {
 }
 };
 
+const service = document.getElementById("service");
+const typeSection = document.getElementById("typeSection");
+const projectType = document.getElementById("projectType");
+const questionsSection = document.getElementById("questionsSection");
+const questionsHolder = document.getElementById("questions");
+const questionsTitle = document.getElementById("questionsTitle");
+const reviewSection = document.getElementById("reviewSection");
+const reviewContent = document.getElementById("reviewContent");
+const extra = document.getElementById("extra");
+const agree = document.getElementById("agree");
 let activeQuestions = [];
+
+function clearQuestions(){
+questionsHolder.replaceChildren();
+activeQuestions = [];
+questionsSection.hidden = true;
+reviewSection.hidden = true;
+extra.value = "";
+agree.checked = false;
+}
 
 function makeField(question,index){
 const [label,type,config] = question;
 const wrap = document.createElement("div");
 wrap.className = "field";
+
 const lab = document.createElement("label");
 lab.textContent = label + " *";
 wrap.appendChild(lab);
+
 let input;
+
 if(type === "select"){
 input = document.createElement("select");
 const first = document.createElement("option");
 first.value = "";
 first.textContent = "اختر الإجابة";
 input.appendChild(first);
+
 config.forEach(value=>{
 const option = document.createElement("option");
 option.value = value;
@@ -314,120 +344,146 @@ input.appendChild(option);
 });
 }else{
 input = document.createElement(type === "textarea" ? "textarea" : "input");
-if(type === "input") input.type = "text";
+if(type === "text") input.type = "text";
 input.placeholder = config || "";
 }
+
 input.required = true;
-input.dataset.question = label;
 input.name = "question_" + index;
+input.dataset.question = label;
 wrap.appendChild(input);
+
 return {wrap,input,label};
 }
 
-function resetQuestions(){
-document.getElementById("questions").innerHTML = "";
-activeQuestions = [];
-document.getElementById("questionsSection").hidden = true;
-document.getElementById("reviewSection").hidden = true;
-}
+service.addEventListener("change",function(){
+clearQuestions();
+projectType.replaceChildren();
 
-document.getElementById("service").addEventListener("change",function(){
-const serviceData = data[this.value];
-const typeSelect = document.getElementById("projectType");
-typeSelect.innerHTML = '<option value="">اختر نوع المشروع</option>';
-resetQuestions();
+const first = document.createElement("option");
+first.value = "";
+first.textContent = "اختر نوع المشروع";
+projectType.appendChild(first);
 
-if(!serviceData){
-document.getElementById("typeSection").hidden = true;
+const selectedService = data[service.value];
+
+if(!selectedService){
+typeSection.hidden = true;
 return;
 }
 
-Object.keys(serviceData).forEach(name=>{
+Object.keys(selectedService).forEach(name=>{
 const option = document.createElement("option");
 option.value = name;
 option.textContent = name;
-typeSelect.appendChild(option);
+projectType.appendChild(option);
 });
 
-document.getElementById("typeSection").hidden = false;
+typeSection.hidden = false;
+typeSection.scrollIntoView({behavior:"smooth",block:"nearest"});
 });
 
-document.getElementById("projectType").addEventListener("change",function(){
-resetQuestions();
-const serviceKey = document.getElementById("service").value;
-const questions = data[serviceKey]?.[this.value];
-if(!questions) return;
+projectType.addEventListener("change",function(){
+clearQuestions();
 
-const holder = document.getElementById("questions");
-questions.forEach((question,index)=>{
+const serviceData = data[service.value];
+const selectedQuestions = serviceData && serviceData[projectType.value];
+
+if(!selectedQuestions) return;
+
+selectedQuestions.forEach((question,index)=>{
 const field = makeField(question,index);
-holder.appendChild(field.wrap);
+questionsHolder.appendChild(field.wrap);
 activeQuestions.push(field);
 });
 
-document.getElementById("questionsTitle").textContent =
-"04 — تفاصيل " + this.value;
-
-document.getElementById("questionsSection").hidden = false;
+questionsTitle.textContent = "04 — تفاصيل " + projectType.value;
+questionsSection.hidden = false;
+questionsSection.scrollIntoView({behavior:"smooth",block:"start"});
 });
 
 document.getElementById("reviewButton").addEventListener("click",function(){
-const form = document.getElementById("orderForm");
-const service = document.getElementById("service");
-const type = document.getElementById("projectType");
-const agree = document.getElementById("agree");
 
-if(!form.reportValidity()) return;
-if(!service.value || !type.value){
-alert("اختر الخدمة ونوع المشروع أولاً.");
+const customer = document.getElementById("customer");
+const discord = document.getElementById("discord");
+
+if(!customer.value.trim()){
+customer.focus();
+alert("يرجى كتابة اسمك.");
 return;
 }
-if(activeQuestions.some(item=>!item.input.value.trim())){
+
+if(!discord.value.trim()){
+discord.focus();
+alert("يرجى كتابة اسم المستخدم في Discord.");
+return;
+}
+
+if(!service.value){
+service.focus();
+alert("يرجى اختيار الخدمة الرئيسية.");
+return;
+}
+
+if(!projectType.value){
+projectType.focus();
+alert("يرجى اختيار نوع المشروع.");
+return;
+}
+
+const emptyQuestion = activeQuestions.find(item=>!item.input.value.trim());
+
+if(emptyQuestion){
+emptyQuestion.input.focus();
 alert("يرجى الإجابة عن جميع أسئلة المشروع.");
 return;
 }
+
 if(!agree.checked){
 agree.focus();
 alert("يرجى الموافقة على تفاصيل الطلب.");
 return;
 }
 
-const output = document.getElementById("reviewContent");
-output.innerHTML = "";
+reviewContent.replaceChildren();
 
 function addLine(title,value){
 const row = document.createElement("div");
 row.className = "review-line";
-const b = document.createElement("b");
-b.textContent = title;
-const span = document.createElement("span");
-span.textContent = value;
-row.append(b,span);
-output.appendChild(row);
+
+const heading = document.createElement("b");
+heading.textContent = title;
+
+const content = document.createElement("span");
+content.textContent = value;
+
+row.append(heading,content);
+reviewContent.appendChild(row);
 }
 
-addLine("اسم العميل",document.getElementById("customer").value);
-addLine("Discord",document.getElementById("discord").value);
+addLine("اسم العميل",customer.value.trim());
+addLine("Discord",discord.value.trim());
 addLine("الخدمة",service.options[service.selectedIndex].text);
-addLine("نوع المشروع",type.value);
+addLine("نوع المشروع",projectType.value);
 
 activeQuestions.forEach(item=>{
 addLine(item.label,item.input.value);
 });
 
-const extra = document.getElementById("extra").value.trim();
-if(extra) addLine("إضافات وتفاصيل أخرى",extra);
+if(extra.value.trim()){
+addLine("إضافات وتفاصيل أخرى",extra.value.trim());
+}
 
-document.getElementById("reviewSection").hidden = false;
-document.getElementById("reviewSection").scrollIntoView({behavior:"smooth"});
+reviewSection.hidden = false;
+reviewSection.scrollIntoView({behavior:"smooth",block:"start"});
 });
 
-document.getElementById("editButton").addEventListener("click",()=>{
-document.getElementById("reviewSection").hidden = true;
-document.getElementById("questionsSection").scrollIntoView({behavior:"smooth"});
+document.getElementById("editButton").addEventListener("click",function(){
+reviewSection.hidden = true;
+questionsSection.scrollIntoView({behavior:"smooth",block:"start"});
 });
 
-});
+})();
 </script>
 </body>
 </html>
