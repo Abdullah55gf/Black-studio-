@@ -3,76 +3,305 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BLACK STUDIO | استوديو الإبداع الرقمي</title>
+
+    <meta name="theme-color" content="#080808">
+    <meta name="description" content="BLACK STUDIO - حلول رقمية إبداعية في التصميم والبرمجة وتطوير المواقع.">
+
+    <title>BLACK STUDIO | الإبداع يبدأ هنا</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
+    <!-- HEADER -->
     <header>
-        <div class="logo">BLACK <span>STUDIO</span></div>
+        <a href="#home" class="logo">
+            BLACK <span>STUDIO</span>
+        </a>
 
         <nav>
             <a href="#home">الرئيسية</a>
             <a href="#services">خدماتنا</a>
+            <a href="#work">أعمالنا</a>
             <a href="#about">من نحن</a>
             <a href="#contact">تواصل معنا</a>
         </nav>
+
+        <a href="#contact" class="header-button">
+            ابدأ مشروعك
+        </a>
     </header>
 
+
+    <!-- HERO -->
     <main id="home">
-        <p class="welcome">مرحباً بك في عالم الإبداع الرقمي</p>
 
-        <h1>
-            نصنع أفكارك<br>
-            <span>بأسلوب استثنائي</span>
-        </h1>
+        <div class="hero-content">
 
-        <p class="description">
-            نقدم حلولاً رقمية إبداعية تجمع بين التصميم والتطوير
-            والتقنية لنحوّل أفكارك إلى مشاريع حقيقية.
-        </p>
+            <div class="welcome">
+                <span class="status-dot"></span>
+                مساحة للإبداع والابتكار الرقمي
+            </div>
 
-        <a class="main-button" href="#services">اكتشف خدماتنا</a>
+            <h1>
+                نحوّل أفكارك إلى
+                <span>واقع رقمي</span>
+                استثنائي.
+            </h1>
+
+            <p class="description">
+                من التصميم الإبداعي إلى البرمجة والتطوير،
+                نقدم حلولاً رقمية تساعدك على بناء حضورك
+                والتميز في عالم التقنية.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#services" class="main-button">
+                    اكتشف خدماتنا
+                </a>
+
+                <a href="#about" class="secondary-button">
+                    تعرّف علينا
+                </a>
+            </div>
+
+        </div>
+
+        <div class="hero-decoration">
+            <div class="decoration-circle"></div>
+            <span>CREATIVE DIGITAL STUDIO</span>
+        </div>
+
     </main>
 
+
+    <!-- SERVICES -->
     <section id="services">
-        <h2>خدماتنا</h2>
-        <p>نقدم لك حلولاً رقمية متكاملة.</p>
 
-        <div class="service">
-            <h3>التصميم الإبداعي</h3>
-            <p>شعارات وهويات بصرية وبنرات احترافية.</p>
+        <div class="section-heading">
+            <span class="section-label">WHAT WE DO</span>
+            <h2>خدماتنا <span>الإبداعية</span></h2>
+            <p>
+                مجموعة من الحلول الرقمية المصممة لتحويل
+                أفكارك إلى مشاريع مميزة.
+            </p>
         </div>
 
-        <div class="service">
-            <h3>برمجة Discord</h3>
-            <p>بوتات مخصصة وتجهيز وتطوير السيرفرات.</p>
+        <div class="services-grid">
+
+            <article class="service">
+                <div class="service-number">01</div>
+                <div class="service-icon">✦</div>
+
+                <h3>التصميم الإبداعي</h3>
+
+                <p>
+                    تصميم الشعارات والهويات البصرية
+                    والبنرات والتصاميم الرقمية بأسلوب
+                    احترافي ومميز.
+                </p>
+
+                <a href="#contact">اطلب الخدمة ←</a>
+            </article>
+
+
+            <article class="service">
+                <div class="service-number">02</div>
+                <div class="service-icon">⌘</div>
+
+                <h3>برمجة Discord</h3>
+
+                <p>
+                    تطوير بوتات Discord مخصصة،
+                    وإنشاء أنظمة متقدمة وتجهيز
+                    السيرفرات وإدارتها.
+                </p>
+
+                <a href="#contact">اطلب الخدمة ←</a>
+            </article>
+
+
+            <article class="service">
+                <div class="service-number">03</div>
+                <div class="service-icon">◇</div>
+
+                <h3>تطوير المواقع</h3>
+
+                <p>
+                    إنشاء مواقع ويب عصرية ومتجاوبة
+                    مع مختلف الأجهزة، بتجربة استخدام
+                    سهلة ومظهر جذاب.
+                </p>
+
+                <a href="#contact">اطلب الخدمة ←</a>
+            </article>
+
+
+            <article class="service">
+                <div class="service-number">04</div>
+                <div class="service-icon">◈</div>
+
+                <h3>حلول رقمية</h3>
+
+                <p>
+                    تقديم أفكار وحلول تقنية ورقمية
+                    متنوعة تساعد على تطوير
+                    مشاريعك وتوسيع إمكانياتها.
+                </p>
+
+                <a href="#contact">اطلب الخدمة ←</a>
+            </article>
+
         </div>
 
-        <div class="service">
-            <h3>تطوير المواقع</h3>
-            <p>مواقع ويب عصرية تناسب احتياجاتك.</p>
-        </div>
     </section>
 
-    <section id="about">
-        <h2>من نحن</h2>
-        <p>
-            BLACK STUDIO مساحة إبداعية تهدف إلى تقديم
-            خدمات رقمية تجمع بين الجودة والابتكار.
+
+    <!-- WORK -->
+    <section id="work" class="work-section">
+
+        <div class="section-heading">
+            <span class="section-label">OUR WORK</span>
+            <h2>أعمالنا <span>ومشاريعنا</span></h2>
+            <p>
+                مساحة لعرض إبداعاتنا والمشاريع
+                التي نعمل عليها.
+            </p>
+        </div>
+
+        <div class="work-grid">
+
+            <article class="work-card">
+                <div class="work-visual visual-one">
+                    <span>BLACK</span>
+                    <strong>DESIGN</strong>
+                </div>
+
+                <div class="work-info">
+                    <h3>التصميم والهويات البصرية</h3>
+                    <span>CREATIVE DESIGN</span>
+                </div>
+            </article>
+
+
+            <article class="work-card">
+                <div class="work-visual visual-two">
+                    <span>DISCORD</span>
+                    <strong>DEVELOPMENT</strong>
+                </div>
+
+                <div class="work-info">
+                    <h3>تطوير أنظمة Discord</h3>
+                    <span>BOT DEVELOPMENT</span>
+                </div>
+            </article>
+
+
+            <article class="work-card">
+                <div class="work-visual visual-three">
+                    <span>WEB</span>
+                    <strong>EXPERIENCE</strong>
+                </div>
+
+                <div class="work-info">
+                    <h3>تصميم وتطوير المواقع</h3>
+                    <span>WEB DEVELOPMENT</span>
+                </div>
+            </article>
+
+        </div>
+
+        <p class="work-note">
+            هذه نماذج توضيحية للأقسام، وسيتم إضافة
+            المشاريع الحقيقية لاحقاً.
         </p>
+
     </section>
 
+
+    <!-- ABOUT -->
+    <section id="about">
+
+        <div class="about-content">
+
+            <span class="section-label">ABOUT BLACK STUDIO</span>
+
+            <h2>
+                أكثر من مجرد
+                <span>استوديو رقمي.</span>
+            </h2>
+
+            <p>
+                BLACK STUDIO مشروع رقمي يجمع بين الإبداع
+                والتقنية، ويهدف إلى تقديم خدمات رقمية
+                متنوعة بجودة عالية واهتمام بالتفاصيل.
+
+                نؤمن أن كل فكرة تستحق فرصة لتصبح مشروعاً
+                حقيقياً، وأن التفاصيل الصغيرة تصنع الفرق.
+            </p>
+
+        </div>
+
+        <div class="about-mark">
+            BS<span>.</span>
+        </div>
+
+    </section>
+
+
+    <!-- CONTACT -->
     <section id="contact">
-        <h2>لديك مشروع في بالك؟</h2>
-        <p>دعنا نساعدك في تحويل فكرتك إلى واقع.</p>
-        <a class="main-button" href="https://discord.com/">تواصل معنا</a>
+
+        <div class="contact-box">
+
+            <span class="section-label">LET'S WORK TOGETHER</span>
+
+            <h2>
+                هل لديك فكرة
+                <span>تستحق التنفيذ؟</span>
+            </h2>
+
+            <p>
+                أخبرنا عن مشروعك، ودعنا نبدأ
+                بتحويل فكرتك إلى واقع.
+            </p>
+
+            <a
+                href="https://discord.com/"
+                class="main-button"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                تواصل معنا عبر Discord
+            </a>
+
+        </div>
+
     </section>
 
+
+    <!-- FOOTER -->
     <footer>
-        <p>© 2026 BLACK STUDIO - جميع الحقوق محفوظة</p>
+
+        <a href="#home" class="logo">
+            BLACK <span>STUDIO</span>
+        </a>
+
+        <p>
+            نصنع الأفكار، ونطوّر المستقبل.
+        </p>
+
+        <div class="footer-line"></div>
+
+        <small>
+            © 2026 BLACK STUDIO - جميع الحقوق محفوظة
+        </small>
+
     </footer>
 
+
     <script src="script.js"></script>
+
 </body>
 </html>
