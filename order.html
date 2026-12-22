@@ -5,476 +5,661 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>طلب خدمة | BLACK STUDIO</title>
+
 <style>
-:root {
+:root{
   --bg:#080808;
-  --panel:#111111;
+  --panel:#111;
   --panel2:#171717;
   --gold:#c5a45d;
   --gold-light:#e4ca8b;
-  --text:#f4f0e8;
-  --muted:#99948b;
-  --border:#30291d;
+  --text:#f4f1e9;
+  --muted:#999;
+  --border:#292929;
   --danger:#e07878;
 }
-* { box-sizing:border-box; }
-body {
+*{box-sizing:border-box}
+body{
   margin:0;
   background:var(--bg);
   color:var(--text);
-  font-family:Arial,sans-serif;
-  line-height:1.7;
-  padding:25px 14px 60px;
+  font-family:Arial,Tahoma,sans-serif;
+  line-height:1.8;
 }
-.container { max-width:760px; margin:auto; }
-header { text-align:center; margin-bottom:30px; }
-.logo {
+a{color:inherit;text-decoration:none}
+.header{
+  min-height:75px;
+  padding:15px 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--border);
+  background:#0b0b0b;
+}
+.logo{
   color:var(--gold-light);
-  font-size:25px;
-  font-weight:bold;
-  letter-spacing:3px;
+  font-size:21px;
+  font-weight:800;
+  letter-spacing:2px;
 }
-.subtitle { color:var(--muted); font-size:14px; }
-h1 { font-size:27px; margin:15px 0 5px; }
-.intro { color:var(--muted); font-size:14px; }
-.card {
+.back{
+  color:#bbb;
+  font-size:13px;
+}
+.back:hover{color:var(--gold-light)}
+.container{
+  width:min(760px,92%);
+  margin:45px auto 70px;
+}
+.intro{text-align:center;margin-bottom:32px}
+.eyebrow{
+  color:var(--gold);
+  font-size:12px;
+  letter-spacing:2px;
+  font-weight:bold;
+}
+h1{
+  font-size:34px;
+  margin:8px 0;
+}
+.intro p{
+  color:var(--muted);
+  font-size:14px;
+  margin:0;
+}
+.card{
   background:var(--panel);
   border:1px solid var(--border);
   border-radius:15px;
-  padding:22px;
+  padding:25px;
   margin-bottom:18px;
 }
-.section-title {
+.section-title{
   color:var(--gold-light);
-  font-size:18px;
-  margin:0 0 17px;
+  font-size:17px;
+  margin:0 0 18px;
 }
-.field { margin-bottom:17px; }
-label {
+.field{margin-bottom:18px}
+.field:last-child{margin-bottom:0}
+label{
   display:block;
+  font-size:13px;
+  color:#ddd;
   margin-bottom:7px;
-  font-size:14px;
-  font-weight:bold;
 }
-input,select,textarea {
+.required{color:var(--gold)}
+input,select,textarea{
   width:100%;
   background:var(--panel2);
-  border:1px solid #393329;
-  border-radius:9px;
-  padding:13px;
+  border:1px solid #333;
   color:var(--text);
-  font-size:14px;
+  padding:13px 14px;
+  border-radius:9px;
   outline:none;
-  font-family:inherit;
+  font:inherit;
+  font-size:14px;
+  transition:.2s;
 }
-input:focus,select:focus,textarea:focus {
+input:focus,select:focus,textarea:focus{
   border-color:var(--gold);
+  box-shadow:0 0 0 2px #c5a45d18;
 }
-textarea { min-height:105px; resize:vertical; }
-select { cursor:pointer; }
-option { background:#171717; }
-.hint {
-  color:var(--muted);
-  font-size:12px;
+select{cursor:pointer}
+select option{background:#171717;color:#fff}
+textarea{min-height:110px;resize:vertical}
+.hint{
+  color:#888;
+  font-size:11px;
   margin-top:5px;
 }
-button {
-  border:0;
+.hidden{display:none!important}
+.notice{
+  border:1px solid #5b4926;
+  background:#17140e;
+  color:#cbb887;
+  padding:13px 15px;
   border-radius:9px;
-  padding:13px 20px;
-  font-size:14px;
-  font-weight:bold;
-  cursor:pointer;
-  font-family:inherit;
+  font-size:12px;
+  margin-top:18px;
 }
-.primary {
-  background:var(--gold);
-  color:#100d08;
-  width:100%;
-}
-.secondary {
-  background:#24211b;
-  color:var(--gold-light);
-  border:1px solid var(--border);
-}
-.actions { display:flex; gap:10px; margin-top:20px; }
-.actions button { flex:1; }
-.notice {
-  border:1px solid var(--border);
-  background:#17140f;
-  color:#d5c6a5;
-  border-radius:9px;
-  padding:13px;
-  font-size:13px;
-  margin-top:17px;
-}
-.checkline {
+.check-row{
   display:flex;
   align-items:flex-start;
   gap:10px;
-  font-size:13px;
-  color:#d0cbc1;
+  color:#bbb;
+  font-size:12px;
+  margin-top:18px;
 }
-.checkline input {
+.check-row input{
   width:17px;
   height:17px;
   margin-top:5px;
   accent-color:var(--gold);
 }
-.review-item {
-  border-bottom:1px solid #30291d;
-  padding:11px 0;
+.btn{
+  width:100%;
+  border:0;
+  border-radius:9px;
+  padding:14px;
+  background:var(--gold);
+  color:#111;
+  font-size:14px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:.2s;
 }
-.review-item strong {
-  display:block;
-  color:var(--gold-light);
-  font-size:13px;
+.btn:hover{background:var(--gold-light)}
+.btn-secondary{
+  background:#222;
+  color:#eee;
+  border:1px solid #333;
 }
-.review-item span {
+.btn-secondary:hover{background:#2c2c2c}
+.actions{
+  display:flex;
+  gap:10px;
+  margin-top:20px;
+}
+.actions .btn{flex:1}
+.review-item{
+  border-bottom:1px solid var(--border);
+  padding:12px 0;
+}
+.review-item:last-child{border:0}
+.review-label{
+  color:var(--gold);
+  font-size:12px;
+}
+.review-value{
+  color:#eee;
   font-size:14px;
   overflow-wrap:anywhere;
+  white-space:pre-wrap;
 }
-.success {
-  color:#a9d8a9;
+.footer{
   text-align:center;
+  color:#666;
+  font-size:11px;
+  padding:25px 10px;
+  border-top:1px solid var(--border);
 }
-[hidden] { display:none !important; }
-footer {
-  text-align:center;
-  color:#777;
-  font-size:12px;
-  margin-top:30px;
-}
-@media(max-width:500px) {
-  .card { padding:17px; }
-  h1 { font-size:23px; }
-  .actions { flex-direction:column; }
+@media(max-width:600px){
+  .container{margin:28px auto 45px}
+  .card{padding:18px}
+  h1{font-size:27px}
+  .actions{flex-direction:column}
 }
 </style>
 </head>
-<body>
-<div class="container">
 
-<header>
-  <div class="logo">BLACK STUDIO</div>
-  <div class="subtitle">DIGITAL SERVICES & CREATIVE SOLUTIONS</div>
-  <h1>طلب خدمة</h1>
-  <p class="intro">أخبرنا بتفاصيل مشروعك لنتمكن من تجهيز العرض المناسب لك.</p>
+<body>
+
+<header class="header">
+  <a class="logo" href="index.html">BLACK STUDIO</a>
+  <a class="back" href="index.html">العودة للموقع ←</a>
 </header>
 
-<form id="orderForm">
+<main class="container">
 
-<section class="card">
-  <h2 class="section-title">01 — المعلومات الأساسية</h2>
-
-  <div class="field">
-    <label for="customer">اسمك</label>
-    <input id="customer" type="text" placeholder="اكتب اسمك" required>
+  <div class="intro">
+    <div class="eyebrow">BLACK STUDIO / SERVICE REQUEST</div>
+    <h1>اطلب خدمتك</h1>
+    <p>اختر الخدمة ونوع المشروع، ثم أجب عن الأسئلة حتى نفهم متطلباتك بدقة.</p>
   </div>
 
-  <div class="field">
-    <label for="discord">اسم المستخدم في Discord</label>
-    <input id="discord" type="text" placeholder="Username" required>
-  </div>
+  <form id="orderForm">
 
-  <div class="field">
-    <label for="service">اختر الخدمة الرئيسية</label>
-    <select id="service" required>
-      <option value="">-- اختر الخدمة --</option>
-      <option value="design">التصميم الإبداعي</option>
-      <option value="server">إنشاء وتجهيز سيرفرات Discord</option>
-      <option value="bot">برمجة بوتات Discord</option>
-      <option value="website">تطوير المواقع</option>
-    </select>
-  </div>
-</section>
+    <section class="card">
+      <h2 class="section-title">01 — معلومات العميل</h2>
 
-<section class="card" id="typeSection" hidden>
-  <h2 class="section-title">02 — نوع المشروع</h2>
-  <div class="field">
-    <label for="projectType">حدد نوع العمل المطلوب</label>
-    <select id="projectType" required>
-      <option value="">-- اختر نوع المشروع --</option>
-    </select>
-  </div>
-</section>
+      <div class="field">
+        <label for="customer">اسمك <span class="required">*</span></label>
+        <input id="customer" type="text" placeholder="اكتب اسمك" required>
+      </div>
 
-<section class="card" id="questionsSection" hidden>
-  <h2 class="section-title">03 — تفاصيل المشروع</h2>
-  <p class="intro" id="questionIntro">أجب عن الأسئلة التالية بدقة.</p>
+      <div class="field">
+        <label for="discord">اسم المستخدم في Discord <span class="required">*</span></label>
+        <input id="discord" type="text" placeholder="مثال: username" required>
+        <div class="hint">اكتب اسم المستخدم حتى نتمكن من التواصل معك.</div>
+      </div>
+    </section>
 
-  <div id="questions"></div>
+    <section class="card">
+      <h2 class="section-title">02 — اختيار الخدمة</h2>
 
-  <div class="field">
-    <label for="extra">إضافات وتفاصيل أخرى (اختياري)</label>
-    <textarea id="extra" placeholder="اكتب أي تفاصيل إضافية أو متطلبات لم تذكرها الأسئلة السابقة..."></textarea>
-  </div>
+      <div class="field">
+        <label for="service">ما الخدمة التي تريدها؟ <span class="required">*</span></label>
+        <select id="service" required>
+          <option value="">اختر الخدمة</option>
+          <option value="design">التصميم الإبداعي</option>
+          <option value="server">إنشاء وتجهيز سيرفرات Discord</option>
+          <option value="bot">برمجة بوتات Discord</option>
+          <option value="website">تطوير المواقع</option>
+        </select>
+      </div>
 
-  <div class="notice">
-    يرجى ذكر جميع متطلباتك قبل إرسال الطلب. أي ميزة أو إضافة لم يتم ذكرها في الطلب لن تكون مشمولة في العمل المتفق عليه، ويمكن طلبها لاحقاً بتكلفة إضافية.
-  </div>
+      <div id="typeSection" class="field hidden">
+        <label for="projectType">حدد نوع المشروع <span class="required">*</span></label>
+        <select id="projectType">
+          <option value="">اختر نوع المشروع</option>
+        </select>
+      </div>
+    </section>
 
-  <div style="margin-top:18px">
-    <label class="checkline">
-      <input type="checkbox" id="agree">
-      <span>أؤكد أن المعلومات التي أدخلتها صحيحة، وأفهم أن السعر سيتم تحديده بعد مراجعة تفاصيل المشروع، ولن يبدأ التنفيذ قبل موافقتي على السعر.</span>
-    </label>
-  </div>
+    <section id="questionsSection" class="card hidden">
+      <h2 class="section-title">03 — تفاصيل المشروع</h2>
+      <p id="questionsIntro" class="hint"></p>
+      <div id="questions"></div>
 
-  <button type="button" class="primary" id="reviewBtn" style="margin-top:20px">
-    مراجعة الطلب
-  </button>
-</section>
+      <div class="field" style="margin-top:22px">
+        <label for="extra">إضافات وتفاصيل أخرى</label>
+        <textarea id="extra" placeholder="اكتب أي تفاصيل أو متطلبات إضافية لم تتطرق إليها الأسئلة السابقة..."></textarea>
+        <div class="hint">هذا الحقل اختياري، ويمكنك إضافة أي ملاحظة تريدها.</div>
+      </div>
 
-<section class="card" id="reviewSection" hidden>
-  <h2 class="section-title">04 — مراجعة الطلب</h2>
-  <p class="intro">تأكد من صحة التفاصيل قبل اعتماد الطلب.</p>
-  <div id="reviewContent"></div>
+      <div class="notice">
+        يرجى كتابة جميع متطلباتك بوضوح. أي ميزة أو إضافة لم يتم ذكرها في الطلب لن تكون ضمن العمل المتفق عليه، ويمكن طلب إضافتها لاحقاً بتكلفة إضافية.
+      </div>
 
-  <div class="notice">
-    هذه مراجعة محلية داخل الصفحة فقط. لم يتم إرسال الطلب أو حفظه بعد، لأننا لم نربط الموقع بعد بنظام استقبال الطلبات وقاعدة البيانات.
-  </div>
+      <label class="check-row">
+        <input type="checkbox" id="agree" required>
+        <span>أؤكد أن المعلومات التي أدخلتها صحيحة، وأفهم أن السعر سيتم تحديده بعد مراجعة تفاصيل الطلب، ولن يبدأ العمل إلا بعد موافقتي على السعر.</span>
+      </label>
+    </section>
 
-  <div class="actions">
-    <button type="button" class="secondary" id="editBtn">تعديل التفاصيل</button>
-    <button type="button" class="primary" id="finishBtn">إنهاء المراجعة</button>
-  </div>
-  <p id="finishMessage" class="success" hidden>انتهت المراجعة. يمكنك تعديل التفاصيل قبل اعتماد الطلب.</p>
-</section>
+    <section id="reviewSection" class="card hidden">
+      <h2 class="section-title">04 — مراجعة الطلب</h2>
+      <p class="hint">راجع المعلومات التالية قبل المتابعة.</p>
+      <div id="reviewContent"></div>
 
-</form>
+      <div class="notice">
+        هذه مراجعة للطلب داخل الصفحة فقط. لم يتم إرسال الطلب أو حفظه بعد، وسيتم تفعيل الإرسال الفعلي بعد ربط نظام استقبال الطلبات.
+      </div>
 
-<footer>BLACK STUDIO — Turning Ideas Into Digital Reality</footer>
-</div>
+      <div class="actions">
+        <button type="button" class="btn btn-secondary" id="editButton">تعديل التفاصيل</button>
+        <button type="button" class="btn" id="finishButton">إنهاء المراجعة</button>
+      </div>
+    </section>
+
+    <button type="button" class="btn" id="reviewButton">مراجعة الطلب</button>
+
+  </form>
+</main>
+
+<footer class="footer">
+  © <span id="year"></span> BLACK STUDIO — All Rights Reserved
+</footer>
 
 <script>
-(function () {
-"use strict";
+(function(){
 
 const service = document.getElementById("service");
 const typeSection = document.getElementById("typeSection");
 const projectType = document.getElementById("projectType");
 const questionsSection = document.getElementById("questionsSection");
 const questions = document.getElementById("questions");
+const questionsIntro = document.getElementById("questionsIntro");
+const extra = document.getElementById("extra");
+const agree = document.getElementById("agree");
+const reviewButton = document.getElementById("reviewButton");
 const reviewSection = document.getElementById("reviewSection");
 const reviewContent = document.getElementById("reviewContent");
+const editButton = document.getElementById("editButton");
+const finishButton = document.getElementById("finishButton");
 const form = document.getElementById("orderForm");
 
+document.getElementById("year").textContent = new Date().getFullYear();
+
 const projectData = {
-  design: {
-    title: "التصميم الإبداعي",
-    types: [
-      "شعار وهوية بصرية",
-      "بنر أو غلاف",
-      "تصاميم سيرفرات Discord",
-      "تصاميم شخصية وبروفايل",
-      "تصاميم إعلانية وتجارية",
-      "تصميم آخر"
-    ],
-    questions: [
-      ["ما التصميم الذي تحتاجه بالتحديد؟","text","مثلاً: شعار، بنر، صورة..."],
-      ["ما اسم المشروع أو النص الذي تريد ظهوره؟","text","اكتب الاسم أو النص"],
-      ["ما الألوان المفضلة لديك؟","text","مثلاً: أسود وذهبي"],
-      ["هل لديك فكرة أو نموذج تريد أن يكون التصميم قريباً منه؟","textarea","اشرح فكرتك أو اذكر رابطاً إن وجد"],
-      ["ما المقاس أو المنصة التي سيستخدم فيها التصميم؟","text","مثلاً: Discord أو موقع أو Instagram"],
-      ["هل تحتاج أكثر من نسخة أو مقاس؟","select",["نعم","لا","غير متأكد"]]
-    ]
-  },
 
-  server: {
-    title: "إنشاء وتجهيز سيرفرات Discord",
-    types: [
-      "Shop Server",
-      "Community Server",
-      "Reward Server",
-      "Gaming Server",
-      "سيرفر مخصص"
-    ],
-    questions: [
-      ["ما اسم السيرفر؟","text","اكتب اسم السيرفر"],
-      ["ما فكرة السيرفر والهدف منه؟","textarea","اشرح طبيعة السيرفر"],
-      ["ما عدد الأقسام أو الرومات التي تتوقعها؟","text","اكتب العدد التقريبي"],
-      ["هل تحتاج رتباً وصلاحيات مخصصة؟","select",["نعم","لا","أحتاج اقتراحاً"]],
-      ["هل تحتاج بوت تذاكر أو نظام طلبات؟","select",["نعم","لا","أحتاج اقتراحاً"]],
-      ["هل تحتاج بوتات أو أنظمة إضافية؟","textarea","اذكر الأنظمة المطلوبة"],
-      ["هل لديك سيرفر مرجعي تريد أن يكون قريباً منه؟","text","يمكنك كتابة رابط السيرفر أو لا يوجد"],
-      ["هل تريد تجهيز الرسائل والقوانين والترحيب؟","select",["نعم، جميعها","بعضها","لا"]]
-    ]
-  },
+design:{
+title:"التصميم الإبداعي",
+types:{
+logo:{
+name:"شعار وهوية بصرية",
+questions:[
+["اسم المشروع أو العلامة التجارية","text","اكتب الاسم الذي تريد ظهوره في التصميم"],
+["مجال المشروع","text","مثلاً: متجر، مجتمع ألعاب، شركة..."],
+["ما العناصر التي تريد تصميمها؟","textarea","حدد الشعار والألوان والخطوط وأي عناصر أخرى تريدها"],
+["ما الأسلوب الذي تفضله؟","select",["فخم","بسيط وعصري","احترافي ورسمي","إبداعي ومميز","ليس لدي تفضيل"]],
+["هل لديك ألوان محددة؟","text","اكتب الألوان أو اتركها لنا"],
+["هل لديك أمثلة أو مراجع للتصميم؟","textarea","صف الأمثلة أو أضف روابطها إن وجدت"]
+]
+},
+discord:{
+name:"تصاميم سيرفرات Discord",
+questions:[
+["اسم السيرفر","text","اكتب اسم السيرفر"],
+["ما التصاميم المطلوبة؟","textarea","شعار، بنر، أيقونات، صور رتب، صور أقسام..."],
+["ما مجال السيرفر؟","text","مثلاً: مجتمع، متجر، ألعاب..."],
+["ما الألوان المفضلة؟","text","اكتب الألوان التي تريدها"],
+["ما الأسلوب المطلوب؟","select",["فخم","داكن","بسيط","احترافي","ليس لدي تفضيل"]],
+["هل لديك أمثلة أو مراجع؟","textarea","أضف وصفاً أو روابط إن وجدت"]
+]
+},
+profile:{
+name:"تصاميم شخصية وبروفايل",
+questions:[
+["ما نوع التصميم المطلوب؟","textarea","صورة شخصية، بنر، غلاف، صورة حساب..."],
+["أين ستستخدم التصميم؟","text","Discord أو منصة أخرى"],
+["ما الاسم أو النص الذي تريد إضافته؟","text","اكتب النص إن وجد"],
+["ما الألوان والأسلوب المفضل؟","textarea","صف الشكل الذي تريده"],
+["هل لديك صورة أو مرجع للتصميم؟","textarea","صفه أو أضف رابطاً إن وجد"]
+]
+},
+advertising:{
+name:"تصاميم إعلانية وتجارية",
+questions:[
+["اسم المشروع أو المنتج","text","اكتب الاسم"],
+["ما نوع الإعلان؟","text","إعلان منتج، عرض، خدمة، منشور..."],
+["أين سيُستخدم التصميم؟","text","Discord أو Instagram أو منصة أخرى"],
+["ما النصوص التي يجب أن تظهر؟","textarea","اكتب جميع النصوص المطلوبة"],
+["ما المقاس المطلوب؟","text","إن كنت تعرف المقاس"],
+["ما الألوان والأسلوب المطلوب؟","textarea","صف التصميم الذي تريده"]
+]
+}
+}
+},
 
-  bot: {
-    title: "برمجة بوتات Discord",
-    types: [
-      "بوت متجر وطلبات",
-      "بوت مجتمع وتفاعل",
-      "بوت إدارة وحماية",
-      "بوت إحصائيات ومراقبة",
-      "بوت تذاكر ودعم",
-      "بوت مخصص"
-    ],
-    questions: [
-      ["ما وظيفة البوت الأساسية؟","textarea","اشرح ماذا تريد أن يفعل البوت"],
-      ["ما الأوامر أو الخصائص التي تحتاجها؟","textarea","اكتب الأوامر والخصائص بالتفصيل"],
-      ["هل يحتاج البوت إلى لوحة تحكم؟","select",["نعم","لا","غير متأكد"]],
-      ["هل يحتاج إلى قاعدة بيانات وحفظ معلومات؟","select",["نعم","لا","غير متأكد"]],
-      ["هل البوت مخصص لسيرفر واحد أم عدة سيرفرات؟","select",["سيرفر واحد","عدة سيرفرات","غير محدد"]],
-      ["هل لديك بوت مشابه تريد محاكاة بعض وظائفه؟","text","اكتب اسمه أو رابطه إن وجد"]
-    ]
-  },
+server:{
+title:"إنشاء وتجهيز سيرفرات Discord",
+types:{
+shop:{
+name:"Shop Server",
+questions:[
+["اسم السيرفر","text","اكتب اسم المتجر"],
+["ما المنتجات أو الخدمات التي سيقدمها؟","textarea","اكتب أنواع المنتجات أو الخدمات"],
+["ما الأقسام والرومات المطلوبة؟","textarea","اذكر الأقسام والرومات التي تريدها"],
+["ما أنظمة المتجر المطلوبة؟","textarea","مثل: تذاكر، طلبات، تقييمات، إثباتات، مخزون..."],
+["ما الرتب والصلاحيات المطلوبة؟","textarea","اذكر رتب الإدارة والموظفين والعملاء"],
+["هل تريد بوتات معينة أو وظائف خاصة؟","textarea","اذكر البوتات أو الوظائف المطلوبة"],
+["هل لديك سيرفر مرجعي؟","textarea","أضف رابطاً أو صف ما يعجبك فيه"]
+]
+},
+community:{
+name:"Community Server",
+questions:[
+["اسم السيرفر","text","اكتب اسم المجتمع"],
+["ما موضوع المجتمع أو مجاله؟","textarea","ألعاب، نقاشات، مجتمع عام..."],
+["ما الأقسام والرومات المطلوبة؟","textarea","اذكر الرومات النصية والصوتية"],
+["ما أنظمة المجتمع المطلوبة؟","textarea","ترحيب، مستويات، فعاليات، اقتراحات، تذاكر..."],
+["ما الرتب والصلاحيات المطلوبة؟","textarea","اذكر رتب الإدارة والأعضاء"],
+["هل تريد بوتات أو أنظمة حماية؟","textarea","اذكر المطلوب بالتفصيل"],
+["هل لديك سيرفر مرجعي؟","textarea","أضف رابطاً أو صف ما يعجبك فيه"]
+]
+},
+reward:{
+name:"Reward Server",
+questions:[
+["اسم السيرفر","text","اكتب اسم السيرفر"],
+["ما نظام المكافآت المطلوب؟","textarea","اشرح كيف تريد أن يحصل الأعضاء على المكافآت"],
+["ما أنواع النقاط أو الجوائز؟","textarea","اكتب التفاصيل"],
+["ما الرومات المطلوبة؟","textarea","اذكر الأقسام والرومات"],
+["ما الرتب والصلاحيات المطلوبة؟","textarea","اذكر الرتب"],
+["هل تحتاج إلى بوتات أو أنظمة مخصصة؟","textarea","اشرح الوظائف المطلوبة"]
+]
+},
+gaming:{
+name:"Gaming Server",
+questions:[
+["اسم السيرفر","text","اكتب اسم السيرفر"],
+["ما الألعاب التي يركز عليها السيرفر؟","textarea","اكتب أسماء الألعاب"],
+["ما الأقسام والرومات المطلوبة؟","textarea","اذكر الرومات النصية والصوتية"],
+["ما الأنظمة المطلوبة؟","textarea","فعاليات، فرق، إحصائيات، مستويات..."],
+["ما الرتب والصلاحيات المطلوبة؟","textarea","اذكر الرتب"],
+["هل تحتاج إلى بوتات أو وظائف خاصة؟","textarea","اشرح المطلوب"]
+]
+},
+custom:{
+name:"سيرفر مخصص",
+questions:[
+["ما فكرة السيرفر وهدفه؟","textarea","اشرح المشروع"],
+["ما الأقسام والرومات التي تريدها؟","textarea","اكتب التفاصيل"],
+["ما الأنظمة والوظائف المطلوبة؟","textarea","اشرح جميع الأنظمة"],
+["ما الرتب والصلاحيات المطلوبة؟","textarea","اذكر الرتب"],
+["هل تحتاج إلى بوتات مخصصة؟","textarea","اشرح المطلوب"],
+["هل لديك مثال لسيرفر مشابه؟","textarea","أضف رابطاً أو وصفاً"]
+]
+}
+}
+},
 
-  website: {
-    title: "تطوير المواقع",
-    types: [
-      "موقع متجر إلكتروني",
-      "موقع خدمات وطلبات",
-      "موقع تعريفي أو صفحة هبوط",
-      "موقع شخصي ومعرض أعمال",
-      "لوحة تحكم أو نظام ويب"
-    ],
-    questions: [
-      ["ما فكرة الموقع والهدف منه؟","textarea","اشرح فكرة الموقع"],
-      ["ما الصفحات أو الأقسام التي تحتاجها؟","textarea","مثلاً: الرئيسية، الخدمات، الأسعار، التواصل"],
-      ["هل يحتاج الموقع إلى تسجيل دخول وحسابات؟","select",["نعم","لا","غير متأكد"]],
-      ["هل يحتاج إلى قاعدة بيانات؟","select",["نعم","لا","غير متأكد"]],
-      ["هل يحتاج إلى نظام طلبات أو دفع إلكتروني؟","select",["نظام طلبات","دفع إلكتروني","كلاهما","لا يحتاج"]],
-      ["هل لديك موقع مرجعي يعجبك تصميمه؟","text","اكتب الرابط إن وجد"],
-      ["هل لديك شعار وهوية بصرية جاهزة؟","select",["نعم","لا","أحتاج تصميمها"]]
-    ]
-  }
+bot:{
+title:"برمجة بوتات Discord",
+types:{
+shop:{
+name:"بوت متجر وطلبات",
+questions:[
+["ما الوظائف الأساسية للبوت؟","textarea","اشرح ما الذي يجب أن يفعله البوت"],
+["ما نظام الطلبات المطلوب؟","textarea","اشرح خطوات الطلب"],
+["هل يحتاج البوت إلى نظام مخزون؟","select",["نعم","لا","غير متأكد"]],
+["هل يحتاج إلى نظام دفع أو فواتير؟","textarea","اشرح المطلوب إن وجد"],
+["ما أوامر الإدارة المطلوبة؟","textarea","اذكر الأوامر"],
+["هل لديك بوت مرجعي؟","textarea","أضف رابطاً أو وصفاً"]
+]
+},
+community:{
+name:"بوت مجتمع وتفاعل",
+questions:[
+["ما الوظائف المطلوبة؟","textarea","ترحيب، مستويات، نقاط، فعاليات..."],
+["ما نظام التفاعل الذي تريده؟","textarea","اشرح آلية عمله"],
+["ما الأوامر المطلوبة؟","textarea","اكتب الأوامر"],
+["هل تريد لوحة تحكم أو إعدادات؟","select",["نعم","لا","غير متأكد"]],
+["هل هناك بوت مشابه تريد محاكاة وظائفه؟","textarea","أضف رابطاً أو وصفاً"]
+]
+},
+security:{
+name:"بوت إدارة وحماية",
+questions:[
+["ما أنظمة الحماية المطلوبة؟","textarea","منع روابط، سبام، كلمات ممنوعة..."],
+["ما إجراءات العقوبات المطلوبة؟","textarea","تحذير، كتم، طرد، حظر..."],
+["ما أوامر الإدارة المطلوبة؟","textarea","اكتب الأوامر"],
+["هل تريد سجلات للأحداث؟","select",["نعم","لا","غير متأكد"]],
+["هل توجد صلاحيات خاصة للمشرفين؟","textarea","اشرحها"]
+]
+},
+stats:{
+name:"بوت إحصائيات ومراقبة",
+questions:[
+["ما الإحصائيات التي تريد عرضها؟","textarea","أعضاء، رسائل، نشاط، دعوات..."],
+["أين تريد عرض الإحصائيات؟","textarea","رومات صوتية أو رسائل أو لوحة تحكم"],
+["كم مرة يتم تحديث البيانات؟","select",["لحظياً","كل دقيقة","كل عدة دقائق","حسب الحاجة"]],
+["هل تريد أوامر لعرض التقارير؟","textarea","اشرح المطلوب"],
+["هل تريد حفظ البيانات؟","select",["نعم","لا","غير متأكد"]]
+]
+},
+ticket:{
+name:"بوت تذاكر ودعم",
+questions:[
+["كم نوعاً من التذاكر تريد؟","textarea","مثلاً: دعم، شراء، شكوى..."],
+["ما الأسئلة التي تظهر عند فتح التذكرة؟","textarea","اكتب الأسئلة المطلوبة"],
+["من يستطيع استلام التذاكر؟","textarea","حدد الرتب أو الأشخاص"],
+["ما الأزرار والوظائف المطلوبة؟","textarea","إغلاق، استلام، نقل، إضافة عضو..."],
+["هل تريد سجلات للتذاكر؟","select",["نعم","لا","غير متأكد"]]
+]
+},
+custom:{
+name:"بوت مخصص",
+questions:[
+["اشرح فكرة البوت","textarea","ما المشكلة التي تريد أن يحلها البوت؟"],
+["ما الوظائف الأساسية المطلوبة؟","textarea","اكتب كل وظيفة بالتفصيل"],
+["ما الأوامر المطلوبة؟","textarea","اذكر الأوامر إن وجدت"],
+["هل يحتاج إلى قاعدة بيانات؟","select",["نعم","لا","غير متأكد"]],
+["هل يحتاج إلى لوحة تحكم؟","select",["نعم","لا","غير متأكد"]],
+["هل لديك بوت مشابه؟","textarea","أضف رابطاً أو وصفاً"]
+]
+}
+}
+},
+
+website:{
+title:"تطوير المواقع",
+types:{
+store:{
+name:"موقع متجر إلكتروني",
+questions:[
+["اسم المتجر","text","اكتب اسم المتجر"],
+["ما المنتجات التي ستعرضها؟","textarea","اشرح أنواع المنتجات"],
+["ما الصفحات المطلوبة؟","textarea","الرئيسية، المنتجات، تفاصيل المنتج، التواصل..."],
+["ما وظائف المتجر المطلوبة؟","textarea","سلة، طلبات، بحث، تصنيفات..."],
+["هل تحتاج إلى لوحة تحكم؟","select",["نعم","لا","غير متأكد"]],
+["هل تحتاج إلى نظام دفع؟","select",["نعم","لا","غير متأكد"]],
+["ما التصميم والألوان المفضلة؟","textarea","صف الشكل المطلوب"]
+]
+},
+services:{
+name:"موقع خدمات وطلبات",
+questions:[
+["اسم المشروع","text","اكتب اسم المشروع"],
+["ما الخدمات التي سيعرضها الموقع؟","textarea","اشرح الخدمات"],
+["كيف تريد استقبال الطلبات؟","textarea","اشرح خطوات تقديم الطلب"],
+["ما الصفحات المطلوبة؟","textarea","اذكر الصفحات"],
+["هل تحتاج إلى لوحة لإدارة الطلبات؟","select",["نعم","لا","غير متأكد"]],
+["ما الألوان والأسلوب المطلوب؟","textarea","صف التصميم"]
+]
+},
+landing:{
+name:"موقع تعريفي أو صفحة هبوط",
+questions:[
+["اسم المشروع أو العلامة التجارية","text","اكتب الاسم"],
+["ما هدف الموقع؟","textarea","تعريف، تسويق، عرض خدمة..."],
+["ما الأقسام التي تريدها؟","textarea","الرئيسية، الخدمات، الأعمال، من نحن..."],
+["ما النصوص والمعلومات التي يجب عرضها؟","textarea","اكتب التفاصيل"],
+["هل لديك شعار وهوية بصرية؟","select",["نعم","لا","أحتاج إلى تصميمها"]],
+["ما الألوان والأسلوب المفضل؟","textarea","صف الشكل المطلوب"]
+]
+},
+personal:{
+name:"موقع شخصي ومعرض أعمال",
+questions:[
+["الاسم أو العنوان الذي سيظهر","text","اكتب الاسم"],
+["ما مجال الموقع؟","text","مصمم، مبرمج، أعمال شخصية..."],
+["ما الأقسام المطلوبة؟","textarea","نبذة، مهارات، أعمال، تواصل..."],
+["هل لديك أعمال جاهزة لعرضها؟","select",["نعم","لا","بعضها"]],
+["ما الروابط التي تريد إضافتها؟","textarea","Discord أو منصات أخرى"],
+["ما التصميم المفضل؟","textarea","صف الألوان والأسلوب"]
+]
+},
+dashboard:{
+name:"لوحة تحكم أو نظام ويب",
+questions:[
+["ما فكرة النظام؟","textarea","اشرح الغرض منه"],
+["من سيستخدم النظام؟","textarea","مديرون، موظفون، عملاء..."],
+["ما الوظائف الأساسية؟","textarea","اكتب كل وظيفة بالتفصيل"],
+["ما أنواع الحسابات والصلاحيات؟","textarea","اشرح مستويات المستخدمين"],
+["ما البيانات التي يجب حفظها؟","textarea","اشرح البيانات المطلوبة"],
+["هل تحتاج إلى تسجيل دخول؟","select",["نعم","لا","غير متأكد"]],
+["هل لديك مثال أو نظام مشابه؟","textarea","أضف رابطاً أو وصفاً"]
+]
+}
+}
+}
 };
 
-function clearQuestions() {
-  questions.innerHTML = "";
-  document.getElementById("extra").value = "";
-  document.getElementById("agree").checked = false;
-  questionsSection.hidden = true;
-  reviewSection.hidden = true;
+function resetQuestions(){
+  questions.innerHTML="";
+  questionsSection.classList.add("hidden");
+  reviewSection.classList.add("hidden");
+  reviewContent.innerHTML="";
+  extra.value="";
+  agree.checked=false;
 }
 
-function addQuestion(question, index) {
-  const [label, type, placeholder] = question;
+function addQuestion(question,index){
+  const [label,type,details] = question;
   const wrapper = document.createElement("div");
-  wrapper.className = "field";
+  wrapper.className="field";
 
-  const inputId = "question_" + index;
-  const title = document.createElement("label");
-  title.htmlFor = inputId;
-  title.textContent = label;
-  wrapper.appendChild(title);
+  const labelElement=document.createElement("label");
+  labelElement.textContent=label+" ";
+  const required=document.createElement("span");
+  required.className="required";
+  required.textContent="*";
+  labelElement.appendChild(required);
+  wrapper.appendChild(labelElement);
 
-  let input;
+  let field;
 
-  if (type === "textarea") {
-    input = document.createElement("textarea");
-    input.placeholder = placeholder;
-  } else if (type === "select") {
-    input = document.createElement("select");
-    const first = document.createElement("option");
-    first.value = "";
-    first.textContent = "-- اختر الإجابة --";
-    input.appendChild(first);
+  if(type==="textarea"){
+    field=document.createElement("textarea");
+    field.placeholder=details;
+  }else if(type==="select"){
+    field=document.createElement("select");
+    const first=document.createElement("option");
+    first.value="";
+    first.textContent="اختر الإجابة";
+    field.appendChild(first);
 
-    placeholder.forEach(value => {
-      const option = document.createElement("option");
-      option.value = value;
-      option.textContent = value;
-      input.appendChild(option);
+    details.forEach(option=>{
+      const item=document.createElement("option");
+      item.value=option;
+      item.textContent=option;
+      field.appendChild(item);
     });
-  } else {
-    input = document.createElement("input");
-    input.type = "text";
-    input.placeholder = placeholder;
+  }else{
+    field=document.createElement("input");
+    field.type=type;
+    field.placeholder=details;
   }
 
-  input.id = inputId;
-  input.required = true;
-  input.dataset.question = label;
-  wrapper.appendChild(input);
+  field.required=true;
+  field.dataset.question=label;
+  field.name="question_"+index;
+  wrapper.appendChild(field);
   questions.appendChild(wrapper);
 }
 
-service.addEventListener("change", function () {
-  clearQuestions();
-  projectType.innerHTML = '<option value="">-- اختر نوع المشروع --</option>';
+service.addEventListener("change",function(){
+  resetQuestions();
+  projectType.innerHTML='<option value="">اختر نوع المشروع</option>';
 
-  const selected = projectData[this.value];
+  const selected=projectData[service.value];
 
-  if (!selected) {
-    typeSection.hidden = true;
+  if(!selected){
+    typeSection.classList.add("hidden");
     return;
   }
 
-  selected.types.forEach(type => {
-    const option = document.createElement("option");
-    option.value = type;
-    option.textContent = type;
+  Object.entries(selected.types).forEach(([key,item])=>{
+    const option=document.createElement("option");
+    option.value=key;
+    option.textContent=item.name;
     projectType.appendChild(option);
   });
 
-  typeSection.hidden = false;
+  typeSection.classList.remove("hidden");
 });
 
-projectType.addEventListener("change", function () {
-  clearQuestions();
+projectType.addEventListener("change",function(){
+  resetQuestions();
 
-  const selected = projectData[service.value];
-  if (!selected || !this.value) return;
-
-  selected.questions.forEach(addQuestion);
-  questionsSection.hidden = false;
-  document.getElementById("questionIntro").textContent =
-    "أجب عن أسئلة " + selected.title + " — " + this.value;
-});
-
-document.getElementById("reviewBtn").addEventListener("click", function () {
-  if (!form.reportValidity()) return;
-
-  const answers = questions.querySelectorAll("input,select,textarea");
-  let html = "";
-
-  function addReview(label, value) {
-    const item = document.createElement("div");
-    item.className = "review-item";
-
-    const strong = document.createElement("strong");
-    strong.textContent = label;
-
-    const span = document.createElement("span");
-    span.textContent = value || "لم تتم الإجابة";
-
-    item.appendChild(strong);
-    item.appendChild(span);
-    reviewContent.appendChild(item);
+  const selectedService=projectData[service.value];
+  if(!selectedService || !selectedService.types[projectType.value]){
+    return;
   }
 
-  reviewContent.innerHTML = "";
+  const selected=selectedService.types[projectType.value];
+  questionsIntro.textContent="أجب عن الأسئلة التالية حتى نتمكن من فهم متطلبات مشروعك.";
 
-  addReview("الاسم", document.getElementById("customer").value);
-  addReview("Discord", document.getElementById("discord").value);
-  addReview("الخدمة", projectData[service.value].title);
-  addReview("نوع المشروع", projectType.value);
-
-  answers.forEach(input => {
-    addReview(input.dataset.question, input.value);
+  selected.questions.forEach((question,index)=>{
+    addQuestion(question,index);
   });
 
-  addReview("إضافات وتفاصيل أخرى", document.getElementById("extra").value || "لا توجد");
-
-  reviewSection.hidden = false;
-  document.getElementById("finishMessage").hidden = true;
-  reviewSection.scrollIntoView({behavior:"smooth",block:"start"});
+  questionsSection.classList.remove("hidden");
 });
 
-document.getElementById("editBtn").addEventListener("click", function () {
-  reviewSection.hidden = true;
-  questionsSection.scrollIntoView({behavior:"smooth",block:"start"});
-});
+reviewButton.addEventListener("click",function(){
+  if(!form.reportValidity()) return;
 
-document.getElementById("finishBtn").addEventListener("click", function () {
-  document.getElementById("finishMessage").hidden = false;
-});
+  if(!service.value || !projectType.value){
+    alert("يرجى اختيار الخدمة ونوع المشروع.");
+    return;
+  }
 
-})();
-</script>
-</body>
-</html>
+  const selectedService=projectData[service.value];
+  const selectedType=selectedService.types[projectType.value];
+
+  reviewContent.innerHTML="";
+
+  function addReview(l
