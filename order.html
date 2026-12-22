@@ -3,529 +3,432 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080808">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>طلب خدمة | BLACK STUDIO</title>
-
 <style>
-:root {
-    --bg:#080808;
-    --panel:#111;
-    --panel2:#191919;
-    --gold:#c5a45d;
-    --light:#e4ca8b;
-    --text:#f3f0e9;
-    --muted:#99958c;
-    --border:rgba(197,164,93,.22);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-body{
-    background:var(--bg);
-    color:var(--text);
-    font-family:Arial,sans-serif;
-    line-height:1.8;
-}
-header{
-    min-height:72px;
-    padding:15px 7%;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    border-bottom:1px solid var(--border);
-}
-.logo{
-    color:var(--light);
-    font-size:19px;
-    font-weight:bold;
-    letter-spacing:2px;
-    text-decoration:none;
-}
-.back{
-    color:var(--muted);
-    font-size:13px;
-    text-decoration:none;
-}
-.container{width:min(850px,92%);margin:45px auto}
-.intro{text-align:center;margin-bottom:32px}
-.eyebrow{color:var(--gold);font-size:12px;letter-spacing:3px}
-h1{font-size:clamp(27px,5vw,40px);margin:8px 0}
-.intro p{color:var(--muted);font-size:14px}
-.card{
-    background:var(--panel);
-    border:1px solid var(--border);
-    border-radius:14px;
-    padding:24px;
-    margin-bottom:18px;
-}
-.section-title{
-    color:var(--light);
-    font-size:18px;
-    margin-bottom:19px;
-}
-.field{margin-bottom:19px}
-label{
-    display:block;
-    font-size:13px;
-    margin-bottom:7px;
-    color:#e9e3d6;
-}
-.required{color:var(--gold)}
-input,select,textarea{
-    width:100%;
-    background:var(--panel2);
-    border:1px solid #333;
-    border-radius:8px;
-    padding:13px;
-    color:white;
-    font-family:inherit;
-    font-size:14px;
-    outline:none;
-}
-input:focus,select:focus,textarea:focus{border-color:var(--gold)}
-select option{background:#191919}
-textarea{min-height:105px;resize:vertical}
-.hint{color:var(--muted);font-size:11px;margin-top:5px}
-.notice{
-    border-right:3px solid var(--gold);
-    background:rgba(197,164,93,.07);
-    padding:13px;
-    color:#c9c2b5;
-    font-size:12px;
-    border-radius:5px;
-    margin:20px 0;
-}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
-button{
-    border:0;
-    border-radius:8px;
-    padding:13px 22px;
-    font-family:inherit;
-    font-size:14px;
-    cursor:pointer;
-}
-.primary{background:var(--gold);color:#080808;font-weight:bold}
-.primary:hover{background:var(--light)}
-.secondary{background:#242424;color:white;border:1px solid #444}
-.check-row{
-    display:flex;
-    gap:10px;
-    align-items:flex-start;
-    color:#c9c2b5;
-    font-size:12px;
-}
-.check-row input{
-    width:17px;
-    height:17px;
-    margin-top:5px;
-    accent-color:var(--gold);
-}
-#detailsArea,#review{display:none}
-#detailsArea.show,#review.show{display:block}
-.review-item{
-    padding:12px 0;
-    border-bottom:1px solid #292929;
-}
-.review-item strong{
-    display:block;
-    color:var(--light);
-    font-size:12px;
-}
-.review-item span{
-    font-size:14px;
-    white-space:pre-wrap;
-    overflow-wrap:anywhere;
-}
-.footer-note{
-    text-align:center;
-    color:var(--muted);
-    font-size:11px;
-    margin:30px 0;
-}
-@media(max-width:600px){
-    header{padding:15px 5%}
-    .container{margin:30px auto}
-    .card{padding:18px}
-    .actions button{width:100%}
-}
+*{box-sizing:border-box}
+body{margin:0;background:#080808;color:#f3f0e9;font-family:Arial,sans-serif;line-height:1.8}
+header{padding:18px 6%;border-bottom:1px solid #332b1d;display:flex;justify-content:space-between}
+header a{color:#e4ca8b;text-decoration:none}
+main{width:min(800px,92%);margin:40px auto}
+.intro{text-align:center;margin-bottom:30px}
+.intro h1{font-size:34px;margin:5px}
+.intro p,.hint{color:#aaa}
+.card{background:#111;border:1px solid #3a3020;border-radius:13px;padding:22px;margin-bottom:18px}
+h2{font-size:19px;color:#e4ca8b;margin-top:0}
+.field{margin-bottom:18px}
+label{display:block;font-size:14px;margin-bottom:7px}
+input,select,textarea{width:100%;padding:13px;background:#191919;border:1px solid #393939;border-radius:8px;color:white;font:inherit}
+textarea{min-height:100px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:1px solid #c5a45d}
+button{border:0;border-radius:8px;padding:13px 22px;background:#c5a45d;color:#080808;font-weight:bold;font-size:14px;cursor:pointer}
+button.secondary{background:#292929;color:white;border:1px solid #555}
+button:disabled{opacity:.5;cursor:not-allowed}
+[hidden]{display:none!important}
+.notice{background:#211b10;border-right:3px solid #c5a45d;padding:14px;margin:18px 0;font-size:13px;color:#ddd0b3}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:13px}
+.check input{width:18px;margin-top:5px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.review-line{padding:10px 0;border-bottom:1px solid #333}
+.review-line b{display:block;color:#e4ca8b;font-size:13px}
+.review-line span{white-space:pre-wrap;overflow-wrap:anywhere}
+footer{text-align:center;color:#888;font-size:12px;padding:25px}
+@media(max-width:550px){.card{padding:17px}.intro h1{font-size:27px}.actions button{width:100%}}
 </style>
 </head>
-
 <body>
 
 <header>
-    <a class="logo" href="index.html">BLACK STUDIO</a>
-    <a class="back" href="index.html">العودة للموقع ←</a>
+<a href="index.html">BLACK STUDIO</a>
+<a href="index.html">العودة للموقع ←</a>
 </header>
 
-<main class="container">
-
+<main>
 <div class="intro">
-    <div class="eyebrow">BLACK STUDIO</div>
-    <h1>ابدأ مشروعك معنا</h1>
-    <p>اختر الخدمة ونوع المشروع، ثم أخبرنا بالتفاصيل التي تحتاجها.</p>
+<p style="color:#c5a45d;letter-spacing:3px">START YOUR PROJECT</p>
+<h1>اطلب خدمتك</h1>
+<p>اختر نوع مشروعك، ثم أجب عن الأسئلة الخاصة به.</p>
 </div>
 
 <form id="orderForm">
 
 <section class="card">
-    <h2 class="section-title">01 — معلومات العميل</h2>
-
-    <div class="field">
-        <label for="clientName">الاسم <span class="required">*</span></label>
-        <input id="clientName" name="clientName" required placeholder="اكتب اسمك">
-    </div>
-
-    <div class="field">
-        <label for="discord">اسم المستخدم في Discord <span class="required">*</span></label>
-        <input id="discord" name="discord" required placeholder="اسم المستخدم">
-    </div>
+<h2>01 — معلومات العميل</h2>
+<div class="field">
+<label for="customer">اسمك *</label>
+<input id="customer" name="اسم العميل" required placeholder="اكتب اسمك">
+</div>
+<div class="field">
+<label for="discord">اسم المستخدم في Discord *</label>
+<input id="discord" name="Discord" required placeholder="username">
+</div>
 </section>
 
 <section class="card">
-    <h2 class="section-title">02 — الخدمة الرئيسية</h2>
-
-    <div class="field">
-        <label for="service">اختر الخدمة <span class="required">*</span></label>
-        <select id="service" required>
-            <option value="">اختر الخدمة المناسبة</option>
-            <option value="design">تصاميم Discord والهوية البصرية</option>
-            <option value="server">إنشاء وتجهيز سيرفرات Discord</option>
-            <option value="bot">برمجة بوتات Discord</option>
-            <option value="website">تطوير المواقع</option>
-        </select>
-    </div>
+<h2>02 — الخدمة الرئيسية</h2>
+<div class="field">
+<label for="service">ما الخدمة التي تريدها؟ *</label>
+<select id="service" required>
+<option value="">اختر الخدمة</option>
+<option value="design">تصاميم Discord والهوية البصرية</option>
+<option value="server">إنشاء وتجهيز سيرفرات Discord</option>
+<option value="bot">برمجة بوتات Discord</option>
+<option value="website">تطوير المواقع</option>
+</select>
+</div>
 </section>
 
-<section class="card" id="typeArea" style="display:none">
-    <h2 class="section-title">03 — نوع المشروع</h2>
-
-    <div class="field">
-        <label for="projectType">حدد نوع العمل المطلوب <span class="required">*</span></label>
-        <select id="projectType" required>
-            <option value="">اختر نوع المشروع</option>
-        </select>
-    </div>
+<section class="card" id="typeSection" hidden>
+<h2>03 — اختر تخصص الخدمة</h2>
+<div class="field">
+<label for="projectType">ما نوع المشروع الذي تريده؟ *</label>
+<select id="projectType" required>
+<option value="">اختر نوع المشروع</option>
+</select>
+</div>
 </section>
 
-<section class="card" id="detailsArea">
-    <h2 class="section-title">04 — تفاصيل المشروع</h2>
+<section class="card" id="questionsSection" hidden>
+<h2 id="questionsTitle">04 — تفاصيل المشروع</h2>
+<div id="questions"></div>
 
-    <div id="dynamicFields"></div>
+<div class="notice">
+اكتب جميع المتطلبات التي تريد تنفيذها. أي ميزة لم تذكرها في طلبك لن تكون مشمولة في العمل المتفق عليه، ويمكن إضافتها لاحقاً بتكلفة إضافية.
+</div>
 
-    <div class="notice">
-        يرجى كتابة جميع المتطلبات التي تريد تنفيذها.
-        أي ميزة أو إضافة لم يتم ذكرها في الطلب لن تكون مشمولة
-        في العمل المتفق عليه، ويمكن طلب إضافتها لاحقاً بتكلفة إضافية.
-    </div>
+<div class="field">
+<label for="extra">إضافات وتفاصيل أخرى (اختياري)</label>
+<textarea id="extra" placeholder="اكتب أي تفاصيل إضافية لم تتناولها الأسئلة السابقة..."></textarea>
+</div>
 
-    <div class="field">
-        <label for="extraDetails">إضافات وتفاصيل أخرى (اختياري)</label>
-        <textarea id="extraDetails" placeholder="اكتب أي تفاصيل إضافية لم تغطها الأسئلة السابقة..."></textarea>
-    </div>
+<label class="check">
+<input type="checkbox" id="agree" required>
+<span>أؤكد أنني راجعت التفاصيل وأوافق على مراجعة الطلب وتحديد السعر قبل بدء التنفيذ.</span>
+</label>
 
-    <label class="check-row">
-        <input type="checkbox" id="agreeDetails" required>
-        <span>أؤكد أنني راجعت التفاصيل وأوافق على مراجعة الطلب وتحديد السعر قبل بدء التنفيذ.</span>
-    </label>
-
-    <div class="actions">
-        <button type="button" class="primary" id="reviewButton">مراجعة الطلب</button>
-    </div>
+<div class="actions">
+<button type="button" id="reviewButton">مراجعة الطلب</button>
+</div>
 </section>
 
 </form>
 
-<section class="card" id="review">
-    <h2 class="section-title">05 — مراجعة الطلب</h2>
-    <div id="reviewContent"></div>
-
-    <div class="notice">
-        هذه مراجعة داخل الصفحة فقط. لم يتم إرسال الطلب أو حفظه بعد.
-        سنفعّل استقبال الطلبات بعد ربط الموقع بنظام قاعدة البيانات.
-    </div>
-
-    <div class="actions">
-        <button type="button" class="secondary" id="editButton">العودة للتعديل</button>
-    </div>
+<section class="card" id="reviewSection" hidden>
+<h2>05 — مراجعة الطلب</h2>
+<div id="reviewContent"></div>
+<div class="notice">هذه مراجعة داخل الصفحة فقط. لم يتم إرسال الطلب أو حفظه بعد. سيتم تفعيل الإرسال بعد ربط قاعدة البيانات.</div>
+<button type="button" class="secondary" id="editButton">العودة للتعديل</button>
 </section>
-
-<p class="footer-note">BLACK STUDIO — Digital Experiences, Built with Purpose.</p>
-
 </main>
+
+<footer>BLACK STUDIO — Digital Experiences, Built with Purpose.</footer>
 
 <script>
 document.addEventListener("DOMContentLoaded", () => {
 
-const service = document.getElementById("service");
-const typeSelect = document.getElementById("projectType");
-const typeArea = document.getElementById("typeArea");
-const detailsArea = document.getElementById("detailsArea");
-const dynamicFields = document.getElementById("dynamicFields");
-const review = document.getElementById("review");
-
-const projectData = {
-
+const data = {
 design: {
-    title: "تصاميم Discord والهوية البصرية",
-    types: {
-        discord: {
-            title: "تصاميم سيرفر Discord",
-            fields: [
-                ["ما التصاميم المطلوبة؟","textarea","اذكر مثلاً: شعار، بنر، أيقونات، صور رتب..."],
-                ["ما اسم السيرفر؟","text","اسم السيرفر"],
-                ["هل لديك شعار أو هوية حالية؟","select","",["نعم","لا، أريد هوية جديدة","لدي فكرة فقط"]],
-                ["ما الألوان والأسلوب المطلوب؟","textarea","اشرح الألوان والأسلوب الذي تفضله"],
-                ["هل تحتاج تصاميم إضافية؟","textarea","اذكر أي تفاصيل أخرى"]
-            ]
-        },
-        personal: {
-            title: "تصاميم شخصية وبروفايل",
-            fields: [
-                ["ما المطلوب تصميمه؟","textarea","صورة بروفايل، بنر، غلاف..."],
-                ["أين سيُستخدم التصميم؟","select","",["Discord","منصات التواصل","منصات متعددة","استخدام آخر"]],
-                ["ما الاسم أو النص المطلوب؟","text","النص الذي سيظهر في التصميم"],
-                ["ما الأسلوب والألوان المفضلة؟","textarea","اشرح فكرتك"],
-                ["هل لديك مثال أو مرجع؟","textarea","ضع رابطاً أو اشرح المثال"]
-            ]
-        },
-        advertising: {
-            title: "تصاميم إعلانية وتجارية",
-            fields: [
-                ["ما نوع الإعلان أو التصميم؟","textarea","إعلان منتج، عرض، متجر..."],
-                ["ما اسم المنتج أو النشاط؟","text","الاسم"],
-                ["ما المعلومات التي يجب أن تظهر؟","textarea","الأسعار والنصوص والتفاصيل"],
-                ["أين سيُنشر التصميم؟","select","",["Discord","Instagram","موقع إلكتروني","منصات متعددة","غير ذلك"]],
-                ["كم عدد التصاميم؟","text","العدد المطلوب"]
-            ]
-        },
-        identity: {
-            title: "هوية بصرية متكاملة",
-            fields: [
-                ["ما اسم المشروع أو العلامة؟","text","اسم المشروع"],
-                ["ما مجال المشروع؟","text","اشرح مجال النشاط"],
-                ["ما عناصر الهوية المطلوبة؟","textarea","شعار، ألوان، خطوط، بنرات، قوالب..."],
-                ["ما الشخصية التي تريد أن تعكسها الهوية؟","textarea","فخمة، تقنية، بسيطة، شبابية..."],
-                ["هل لديك أمثلة لهويات تعجبك؟","textarea","ضع روابط أو اشرح"]
-            ]
-        },
-        other: {
-            title: "تصميم آخر",
-            fields: [
-                ["اشرح نوع التصميم المطلوب","textarea","اشرح طلبك بالتفصيل"],
-                ["أين سيُستخدم التصميم؟","text","المنصة أو الاستخدام"],
-                ["ما الألوان والأسلوب المفضل؟","textarea","اشرح فكرتك"],
-                ["ما العدد والمقاسات المطلوبة؟","textarea","اذكر التفاصيل"]
-            ]
-        }
-    }
-},
-
+"تصاميم سيرفرات Discord": [
+["ما التصاميم المطلوبة؟","text","شعار، بنر، أيقونات، صور رتب..."],
+["ما اسم السيرفر؟","text","اسم السيرفر"],
+["هل لديك هوية بصرية حالية؟","select",["نعم","لا، أريد هوية جديدة","لدي فكرة فقط"]],
+["ما الألوان والأسلوب المطلوب؟","textarea","اشرح فكرتك"],
+["كم عدد التصاميم المطلوبة؟","text","مثلاً: 5 تصاميم"]
+],
+"شعارات وهويات بصرية": [
+["ما اسم المشروع؟","text","اسم المشروع"],
+["ما مجال المشروع؟","text","متجر، مجتمع، شركة..."],
+["ما العناصر المطلوبة؟","textarea","شعار، ألوان، خطوط، هوية كاملة..."],
+["ما الأسلوب المفضل؟","select",["فخم","عصري","بسيط","تقني","شبابي","غير ذلك"]],
+["ما الألوان المطلوبة؟","text","الألوان"],
+["هل لديك أمثلة؟","textarea","روابط أو وصف للأمثلة"]
+],
+"تصاميم شخصية وبروفايل": [
+["ما المطلوب؟","select",["صورة بروفايل","بنر شخصي","صورة غلاف","مجموعة تصاميم"]],
+["على أي منصة؟","select",["Discord","Instagram","منصات متعددة","أخرى"]],
+["ما الاسم أو النص المطلوب؟","text","النص"],
+["ما الألوان والأسلوب؟","textarea","اشرح فكرتك"]
+],
+"تصاميم إعلانية وتجارية": [
+["ما نوع الإعلان؟","text","إعلان منتج، عرض، متجر..."],
+["ما اسم المنتج أو النشاط؟","text","الاسم"],
+["ما المعلومات التي يجب أن تظهر؟","textarea","الأسعار والنصوص والتفاصيل"],
+["أين سيُنشر التصميم؟","select",["Discord","Instagram","موقع إلكتروني","منصات متعددة"]],
+["كم عدد التصاميم؟","text","العدد"]
+]
+],
 server: {
-    title: "إنشاء وتجهيز سيرفرات Discord",
-    types: {
-        shop: {
-            title: "Shop Server — سيرفر متجر",
-            fields: [
-                ["هل السيرفر جديد أم موجود؟","select","",["جديد من الصفر","موجود ويحتاج إعادة تنظيم","موجود ويحتاج تطوير"]],
-                ["ما المنتجات أو الخدمات التي سيبيعها السيرفر؟","textarea","اشرح نشاط المتجر"],
-                ["ما أقسام ورومات المتجر المطلوبة؟","textarea","مثلاً: المنتجات، الأسعار، الطلبات، الدعم، التقييمات..."],
-                ["ما الرتب والصلاحيات المطلوبة؟","textarea","المالك، الإدارة، الوسطاء، العملاء..."],
-                ["هل تحتاج نظام تذاكر؟","select","",["تذاكر شراء وطلبات","تذاكر دعم فني","الاثنان معاً","لا"]],
-                ["هل تحتاج نظام شراء وطلبات؟","textarea","اشرح طريقة الطلب والشراء"],
-                ["هل تحتاج نظام تقييمات أو وسطاء؟","textarea","اشرح الأنظمة المطلوبة"],
-                ["هل تحتاج رسائل جاهزة؟","textarea","ترحيب، قوانين، تعليمات، إعلانات..."],
-                ["هل تحتاج أنظمة إدارة وحماية؟","textarea","سجلات، تحذيرات، حظر، مراقبة..."]
-            ]
-        },
-        community: {
-            title: "Community Server — سيرفر مجتمع",
-            fields: [
-                ["هل السيرفر جديد أم موجود؟","select","",["جديد من الصفر","موجود ويحتاج إعادة تنظيم","موجود ويحتاج تطوير"]],
-                ["ما موضوع المجتمع أو اهتمامه؟","textarea","ألعاب، نقاشات، مجتمع عام..."],
-                ["ما الأقسام والرومات المطلوبة؟","textarea","دردشة، صور، فعاليات، أخبار..."],
-                ["ما الرتب والصلاحيات المطلوبة؟","textarea","اذكر رتب الأعضاء والإدارة"],
-                ["هل تحتاج نظام ترحيب وتفاعل؟","textarea","اشرح المطلوب"],
-                ["هل تحتاج نظام فعاليات أو نقاط؟","textarea","اشرح النظام"],
-                ["هل تحتاج أنظمة إدارة وحماية؟","textarea","تحذيرات، حظر، سجلات، مراقبة..."],
-                ["هل تحتاج رسائل جاهزة؟","textarea","قوانين، ترحيب، إعلانات..."]
-            ]
-        },
-        custom: {
-            title: "سيرفر مخصص",
-            fields: [
-                ["ما هدف السيرفر؟","textarea","اشرح فكرة السيرفر"],
-                ["هل السيرفر جديد أم موجود؟","select","",["جديد","موجود"]],
-                ["ما الأقسام والرومات المطلوبة؟","textarea","اشرح التنظيم"],
-                ["ما الرتب والصلاحيات المطلوبة؟","textarea","اشرح الرتب"],
-                ["ما الأنظمة والبوتات المطلوبة؟","textarea","اذكر كل ما تحتاجه"],
-                ["هل توجد متطلبات أخرى؟","textarea","اشرح التفاصيل"]
-            ]
-        }
-    }
+"Shop Server — سيرفر متجر": [
+["هل السيرفر جديد أم موجود؟","select",["جديد من الصفر","موجود ويحتاج إعادة تنظيم","موجود ويحتاج تطوير"]],
+["ما المنتجات أو الخدمات التي سيبيعها؟","textarea","اشرح نشاط المتجر"],
+["ما أقسام ورومات المتجر؟","textarea","المنتجات، الأسعار، الطلبات، الدعم..."],
+["ما الرتب والصلاحيات المطلوبة؟","textarea","المالك، الإدارة، الوسطاء، العملاء..."],
+["ما نظام التذاكر المطلوب؟","select",["تذاكر شراء","تذاكر دعم","الاثنان","لا أحتاج"]],
+["هل تحتاج نظام طلبات وشراء؟","textarea","اشرح طريقة الشراء والطلب"],
+["هل تحتاج نظام تقييمات أو وسطاء؟","textarea","اشرح المطلوب"],
+["ما الرسائل المطلوبة؟","textarea","ترحيب، قوانين، تعليمات..."],
+["ما أنظمة الحماية والإدارة المطلوبة؟","textarea","تحذيرات، حظر، سجلات..."]
+],
+"Community Server — سيرفر مجتمع": [
+["هل السيرفر جديد أم موجود؟","select",["جديد من الصفر","موجود ويحتاج إعادة تنظيم","موجود ويحتاج تطوير"]],
+["ما موضوع المجتمع؟","textarea","ألعاب، نقاشات، مجتمع عام..."],
+["ما الأقسام والرومات المطلوبة؟","textarea","دردشة، صور، فعاليات، أخبار..."],
+["ما الرتب والصلاحيات؟","textarea","رتب الأعضاء والإدارة"],
+["هل تحتاج نظام ترحيب وتفاعل؟","textarea","اشرح المطلوب"],
+["هل تحتاج فعاليات ونقاط ومستويات؟","textarea","اشرح المطلوب"],
+["ما أنظمة الإدارة والحماية؟","textarea","تحذيرات، حظر، سجلات..."],
+["ما الرسائل المطلوبة؟","textarea","قوانين، ترحيب، إعلانات..."]
+],
+"Reward Server — سيرفر مكافآت": [
+["ما فكرة نظام المكافآت؟","textarea","اشرح كيف يحصل الأعضاء على المكافآت"],
+["ما طرق جمع النقاط؟","textarea","رسائل، مهام، دعوات، نشاط..."],
+["ما المكافآت التي ستقدمها؟","textarea","جوائز، رتب، منتجات..."],
+["هل تحتاج نظام استبدال النقاط؟","select",["نعم","لا"]],
+["ما الأقسام والرومات المطلوبة؟","textarea","اذكر الرومات"],
+["ما الرتب والصلاحيات المطلوبة؟","textarea","اذكر الرتب"],
+["هل تحتاج بوتات مخصصة؟","textarea","اشرح المطلوب"]
+],
+"Gaming Server — سيرفر ألعاب": [
+["ما الألعاب التي يختص بها السيرفر؟","textarea","أسماء الألعاب"],
+["ما الأقسام والرومات المطلوبة؟","textarea","دردشة، فرق، بطولات..."],
+["هل تحتاج نظام فرق أو تسجيل لاعبين؟","textarea","اشرح المطلوب"],
+["هل تحتاج نظام فعاليات وبطولات؟","textarea","اشرح المطلوب"],
+["ما الرتب والصلاحيات؟","textarea","اذكر الرتب"],
+["ما أنظمة الإدارة والحماية؟","textarea","اشرح المطلوب"]
+],
+"سيرفر مخصص": [
+["ما فكرة السيرفر وهدفه؟","textarea","اشرح المشروع"],
+["ما الأقسام والرومات؟","textarea","اذكر التفاصيل"],
+["ما الرتب والصلاحيات؟","textarea","اذكر الرتب"],
+["ما الأنظمة والبوتات المطلوبة؟","textarea","اشرح المطلوب"]
+]
 },
-
 bot: {
-    title: "برمجة بوتات Discord",
-    types: {
-        shop: {
-            title: "بوت متجر وطلبات",
-            fields: [
-                ["ما وظيفة البوت الأساسية؟","textarea","اشرح كيف تريد أن يعمل"],
-                ["هل تحتاج نظام منتجات ومخزون؟","select","",["نعم","لا","حسب الحاجة"]],
-                ["هل تحتاج نظام شراء وطلبات؟","textarea","اشرح خطوات الطلب"],
-                ["هل تحتاج نظام أسعار وفواتير؟","textarea","اشرح المطلوب"],
-                ["هل تحتاج لوحة تحكم للإدارة؟","select","",["نعم","لا","أحتاج اقتراحاً"]],
-                ["هل يحتاج البوت إلى نظام تذاكر؟","select","",["نعم","لا"]],
-                ["ما الصلاحيات المطلوبة؟","textarea","من يستطيع استخدام الأوامر؟"]
-            ]
-        },
-        community: {
-            title: "بوت مجتمع وتفاعل",
-            fields: [
-                ["ما وظائف البوت المطلوبة؟","textarea","ترحيب، مستويات، نقاط، فعاليات..."],
-                ["هل تحتاج نظام مستويات ونقاط؟","select","",["نعم","لا"]],
-                ["هل تحتاج نظام فعاليات وسحوبات؟","textarea","اشرح المطلوب"],
-                ["هل تحتاج نظام اقتراحات أو تصويت؟","textarea","اشرح التفاصيل"],
-                ["هل تحتاج رسائل تلقائية؟","textarea","اشرح متى وأين تظهر"],
-                ["ما الصلاحيات المطلوبة؟","textarea","من يستطيع استخدام الخصائص؟"]
-            ]
-        },
-        moderation: {
-            title: "بوت إدارة وحماية",
-            fields: [
-                ["ما أدوات الإدارة المطلوبة؟","textarea","تحذير، كتم، حظر، طرد..."],
-                ["هل تحتاج نظام تحذيرات؟","select","",["نعم","لا"]],
-                ["هل تحتاج سجلات للأحداث؟","select","",["نعم، سجلات كاملة","أحداث محددة","لا"]],
-                ["هل تحتاج حماية من السبام والروابط؟","textarea","اشرح نوع الحماية"],
-                ["هل تريد أوامر إدارية خاصة؟","textarea","اذكر الأوامر المطلوبة"],
-                ["ما الرتب المسموح لها باستخدام البوت؟","textarea","اشرح الصلاحيات"]
-            ]
-        },
-        statistics: {
-            title: "بوت إحصائيات ومراقبة",
-            fields: [
-                ["ما الإحصائيات التي تريد عرضها؟","textarea","الأعضاء، الرسائل، النشاط، الدعوات..."],
-                ["هل تحتاج إحصائيات مباشرة؟","select","",["نعم","لا"]],
-                ["أين تريد عرض الإحصائيات؟","select","",["قنوات صوتية","رسائل داخل روم","لوحة تحكم","أكثر من مكان"]],
-                ["هل تحتاج تقارير يومية أو أسبوعية؟","select","",["يومية","أسبوعية","الاثنان","لا"]],
-                ["هل تريد مراقبة نشاط الإدارة؟","textarea","اشرح ما تريد تسجيله"],
-                ["هل توجد إحصائيات أخرى؟","textarea","اذكر التفاصيل"]
-            ]
-        },
-        tickets: {
-            title: "بوت تذاكر ودعم",
-            fields: [
-                ["ما أنواع التذاكر المطلوبة؟","textarea","شراء، دعم، شكاوى، استفسارات..."],
-                ["كم نوعاً من التذاكر تحتاج؟","text","العدد أو الأنواع"],
-                ["ما الرتب التي ستستقبل التذاكر؟","textarea","حدد فريق الدعم"],
-                ["هل تحتاج نماذج داخل التذكرة؟","select","",["نعم","لا"]],
-                ["هل تحتاج نظام تقييم بعد إغلاق التذكرة؟","select","",["نعم","لا"]],
-                ["هل تحتاج سجلات وإحصائيات للتذاكر؟","textarea","اشرح المطلوب"]
-            ]
-        },
-        custom: {
-            title: "بوت مخصص",
-            fields: [
-                ["اشرح فكرة البوت","textarea","ما المشكلة التي تريد أن يحلها البوت؟"],
-                ["ما الأوامر المطلوبة؟","textarea","اذكر اسم كل أمر ووظيفته"],
-                ["ما الخصائص المطلوبة؟","textarea","اشرح الوظائف بالتفصيل"],
-                ["هل البوت لسيرفر واحد أم عدة سيرفرات؟","select","",["سيرفر واحد","عدة سيرفرات","غير محدد"]],
-                ["هل تحتاج لوحة تحكم؟","select","",["نعم","لا","ربما"]],
-                ["هل توجد متطلبات تقنية؟","textarea","اذكر أي تفاصيل إضافية"]
-            ]
-        }
-    }
+"بوت متجر وطلبات": [
+["ما وظيفة البوت؟","textarea","اشرح فكرة البوت"],
+["هل تحتاج نظام منتجات ومخزون؟","select",["نعم","لا"]],
+["هل تحتاج نظام شراء وطلبات؟","textarea","اشرح خطوات الطلب"],
+["هل تحتاج أسعاراً وفواتير؟","textarea","اشرح المطلوب"],
+["هل تحتاج لوحة تحكم؟","select",["نعم","لا"]],
+["هل تحتاج تذاكر؟","select",["نعم","لا"]]
+],
+"بوت مجتمع وتفاعل": [
+["ما الوظائف المطلوبة؟","textarea","ترحيب، مستويات، نقاط..."],
+["هل تحتاج نظام مستويات ونقاط؟","select",["نعم","لا"]],
+["هل تحتاج فعاليات وسحوبات؟","textarea","اشرح المطلوب"],
+["هل تحتاج اقتراحات وتصويت؟","textarea","اشرح المطلوب"],
+["هل تحتاج رسائل تلقائية؟","textarea","اشرح المطلوب"]
+],
+"بوت إدارة وحماية": [
+["ما أدوات الإدارة المطلوبة؟","textarea","تحذير، كتم، حظر، طرد..."],
+["هل تحتاج نظام تحذيرات؟","select",["نعم","لا"]],
+["هل تحتاج سجلات للأحداث؟","select",["سجلات كاملة","أحداث محددة","لا"]],
+["هل تحتاج حماية من السبام والروابط؟","textarea","اشرح المطلوب"],
+["ما صلاحيات البوت؟","textarea","من يستطيع استخدام الأوامر؟"]
+],
+"بوت إحصائيات ومراقبة": [
+["ما الإحصائيات المطلوبة؟","textarea","الأعضاء، الرسائل، النشاط..."],
+["أين تريد عرض الإحصائيات؟","select",["قنوات صوتية","رومات نصية","لوحة تحكم","أكثر من مكان"]],
+["هل تحتاج تقارير يومية أو أسبوعية؟","select",["يومية","أسبوعية","الاثنان","لا"]],
+["هل تريد مراقبة نشاط الإدارة؟","textarea","اشرح المطلوب"]
+],
+"بوت تذاكر ودعم": [
+["ما أنواع التذاكر المطلوبة؟","textarea","شراء، دعم، شكاوى..."],
+["ما الرتب المسؤولة عن التذاكر؟","textarea","فريق الدعم"],
+["هل تحتاج نماذج داخل التذكرة؟","select",["نعم","لا"]],
+["هل تحتاج تقييم بعد إغلاق التذكرة؟","select",["نعم","لا"]],
+["هل تحتاج إحصائيات وسجلات؟","textarea","اشرح المطلوب"]
+],
+"بوت مخصص": [
+["اشرح فكرة البوت","textarea","ما المشكلة التي يحلها؟"],
+["ما الأوامر المطلوبة؟","textarea","اذكر الأمر ووظيفته"],
+["ما الخصائص المطلوبة؟","textarea","اشرح بالتفصيل"],
+["هل البوت لسيرفر واحد أم عدة سيرفرات؟","select",["سيرفر واحد","عدة سيرفرات"]],
+["هل تحتاج لوحة تحكم؟","select",["نعم","لا","ربما"]]
+]
 },
-
 website: {
-    title: "تطوير المواقع",
-    types: {
-        store: {
-            title: "موقع متجر إلكتروني",
-            fields: [
-                ["ما المنتجات التي سيعرضها المتجر؟","textarea","اشرح طبيعة المنتجات"],
-                ["ما الصفحات المطلوبة؟","textarea","الرئيسية، المنتجات، تفاصيل المنتج..."],
-                ["هل يحتاج الموقع إلى حسابات للعملاء؟","select","",["نعم","لا"]],
-                ["هل يحتاج إلى سلة شراء وطلبات؟","select","",["نعم","لا"]],
-                ["هل تحتاج لوحة إدارة للمنتجات والطلبات؟","select","",["نعم","لا"]],
-                ["هل تحتاج نظام دفع إلكتروني؟","select","",["نعم","لا","لاحقاً"]],
-                ["هل لديك نطاق واستضافة؟","select","",["نعم","لا","لدي أحدهما فقط"]]
-            ]
-        },
-        services: {
-            title: "موقع خدمات وطلبات",
-            fields: [
-                ["ما الخدمات التي سيعرضها الموقع؟","textarea","اشرح الخدمات"],
-                ["ما الصفحات المطلوبة؟","textarea","اذكر الصفحات"],
-                ["كيف تريد استقبال طلبات العملاء؟","textarea","نموذج طلب، حساب عميل، لوحة طلبات..."],
-                ["هل يحتاج العميل إلى حساب؟","select","",["نعم","لا"]],
-                ["هل تحتاج لوحة إدارة للطلبات؟","select","",["نعم","لا"]],
-                ["هل تحتاج إشعارات عند وصول طلب جديد؟","select","",["نعم","لا"]]
-            ]
-        },
-        landing: {
-            title: "موقع تعريفي أو صفحة هبوط",
-            fields: [
-                ["ما اسم المشروع أو النشاط؟","text","اسم المشروع"],
-                ["ما هدف الموقع؟","textarea","تعريف، عرض خدمات، جذب عملاء..."],
-                ["ما الأقسام التي تريدها؟","textarea","الرئيسية، من نحن، الخدمات، التواصل..."],
-                ["هل لديك نصوص وصور جاهزة؟","select","",["نعم","لا","بعضها فقط"]],
-                ["ما أسلوب التصميم المفضل؟","textarea","اشرح الألوان والمظهر"],
-                ["هل تحتاج نموذج تواصل؟","select","",["نعم","لا"]]
-            ]
-        },
-        portfolio: {
-            title: "موقع شخصي أو معرض أعمال",
-            fields: [
-                ["ما المجال أو التخصص؟","text","مثلاً: تصميم أو برمجة"],
-                ["ما الأقسام المطلوبة؟","textarea","نبذة، أعمال، مهارات، تواصل..."],
-                ["هل تريد عرض مشاريعك وصور أعمالك؟","select","",["نعم","لا"]],
-                ["هل تحتاج نموذج تواصل؟","select","",["نعم","لا"]],
-                ["ما الأسلوب البصري الذي تفضله؟","textarea","اشرح التصميم"]
-            ]
-        },
-        dashboard: {
-            title: "لوحة تحكم أو نظام ويب",
-            fields: [
-                ["ما وظيفة النظام؟","textarea","اشرح فكرة النظام"],
-                ["من سيستخدم النظام؟","textarea","إدارة، موظفون، عملاء..."],
-                ["ما الصفحات أو الأقسام المطلوبة؟","textarea","اذكر التفاصيل"],
-                ["ما العمليات التي يجب أن ينفذها؟","textarea","إضافة، تعديل، حذف، تقارير..."],
-                ["هل تحتاج حسابات وصلاحيات مختلفة؟","select","",["نعم","لا"]],
-                ["هل تحتاج قاعدة بيانات؟","select","",["نعم","لا","أحتاج اقتراحاً"]]
-            ]
-        },
-        custom: {
-            title: "موقع أو نظام آخر",
-            fields: [
-                ["اشرح فكرة الموقع","textarea","ما الهدف منه؟"],
-                ["ما الصفحات المطلوبة؟","textarea","اذكر الصفحات"],
-                ["ما الوظائف المطلوبة؟","textarea","اشرح الوظائف"],
-                ["هل تحتاج لوحة إدارة؟","select","",["نعم","لا","غير محدد"]],
-                ["هل تحتاج قاعدة بيانات؟","select","",["نعم","لا","غير محدد"]],
-                ["هل توجد متطلبات أخرى؟","textarea","اشرح التفاصيل"]
-            ]
-        }
-    }
+"موقع متجر إلكتروني": [
+["ما المنتجات التي سيعرضها المتجر؟","textarea","اشرح المنتجات"],
+["ما الصفحات المطلوبة؟","textarea","الرئيسية، المنتجات، تفاصيل المنتج..."],
+["هل يحتاج حسابات للعملاء؟","select",["نعم","لا"]],
+["هل يحتاج سلة شراء وطلبات؟","select",["نعم","لا"]],
+["هل تحتاج لوحة إدارة للمنتجات والطلبات؟","select",["نعم","لا"]],
+["هل تحتاج نظام دفع؟","select",["نعم","لا","لاحقاً"]],
+["هل لديك نطاق واستضافة؟","select",["نعم","لا","أحدهما فقط"]]
+],
+"موقع خدمات وطلبات": [
+["ما الخدمات التي سيعرضها الموقع؟","textarea","اشرح الخدمات"],
+["ما الصفحات المطلوبة؟","textarea","اذكر الصفحات"],
+["كيف تريد استقبال طلبات العملاء؟","textarea","اشرح طريقة الطلب"],
+["هل يحتاج العميل إلى حساب؟","select",["نعم","لا"]],
+["هل تحتاج لوحة إدارة للطلبات؟","select",["نعم","لا"]],
+["هل تحتاج إشعارات للطلبات الجديدة؟","select",["نعم","لا"]]
+],
+"موقع تعريفي أو صفحة هبوط": [
+["ما اسم المشروع؟","text","اسم المشروع"],
+["ما هدف الموقع؟","textarea","تعريف، عرض خدمات، جذب عملاء..."],
+["ما الأقسام المطلوبة؟","textarea","الرئيسية، من نحن، الخدمات..."],
+["هل لديك نصوص وصور جاهزة؟","select",["نعم","لا","بعضها"]],
+["ما أسلوب التصميم المفضل؟","textarea","اشرح الشكل والألوان"],
+["هل تحتاج نموذج تواصل؟","select",["نعم","لا"]]
+],
+"موقع شخصي ومعرض أعمال": [
+["ما المجال أو التخصص؟","text","مثلاً: تصميم أو برمجة"],
+["ما الأقسام المطلوبة؟","textarea","نبذة، أعمال، مهارات..."],
+["هل تريد عرض مشاريعك؟","select",["نعم","لا"]],
+["هل تحتاج نموذج تواصل؟","select",["نعم","لا"]],
+["ما أسلوب التصميم؟","textarea","اشرح فكرتك"]
+],
+"لوحة تحكم أو نظام ويب": [
+["ما وظيفة النظام؟","textarea","اشرح فكرة النظام"],
+["من سيستخدم النظام؟","textarea","إدارة، موظفون، عملاء..."],
+["ما الصفحات والأقسام المطلوبة؟","textarea","اذكر التفاصيل"],
+["ما العمليات المطلوبة؟","textarea","إضافة، تعديل، حذف، تقارير..."],
+["هل تحتاج حسابات وصلاحيات؟","select",["نعم","لا"]],
+["هل تحتاج قاعدة بيانات؟","select",["نعم","لا","أحتاج اقتراحاً"]]
+]
 }
-
 };
 
-let currentFields = [];
+let activeQuestions = [];
 
-function clearDynamicFields() {
-    dynamicFields.innerHTML = "";
-    currentFields = [];
+function makeField(question,index){
+const [label,type,config] = question;
+const wrap = document.createElement("div");
+wrap.className = "field";
+const lab = document.createElement("label");
+lab.textContent = label + " *";
+wrap.appendChild(lab);
+let input;
+if(type === "select"){
+input = document.createElement("select");
+const first = document.createElement("option");
+first.value = "";
+first.textContent = "اختر الإجابة";
+input.appendChild(first);
+config.forEach(value=>{
+const option = document.createElement("option");
+option.value = value;
+option.textContent = value;
+input.appendChild(option);
+});
+}else{
+input = document.createElement(type === "textarea" ? "textarea" : "input");
+if(type === "input") input.type = "text";
+input.placeholder = config || "";
+}
+input.required = true;
+input.dataset.question = label;
+input.name = "question_" + index;
+wrap.appendChild(input);
+return {wrap,input,label};
 }
 
-function addField(field, index) {
-    const [label, type, placeholder, options] = field;
+function resetQuestions(){
+document.getElementById("questions").innerHTML = "";
+activeQuestions = [];
+document.getElementById("questionsSection").hidden = true;
+document.getElementById("reviewSection").hidden = true;
+}
 
-    const wrapper = document.createElement("div");
-    wrapper.className = "field";
+document.getElementById("service").addEventListener("change",function(){
+const serviceData = data[this.value];
+const typeSelect = document.getElementById("projectType");
+typeSelect.innerHTML = '<option value="">اختر نوع المشروع</option>';
+resetQuestions();
 
-    const labelElement = document.createElement("label");
-    labelElement.textContent = label + " *";
+if(!serviceData){
+document.getElementById("typeSection").hidden = true;
+return;
+}
 
-    const input = document.createElement(type === "textarea" ? "textarea" :
-        type === "select" ? 
+Object.keys(serviceData).forEach(name=>{
+const option = document.createElement("option");
+option.value = name;
+option.textContent = name;
+typeSelect.appendChild(option);
+});
+
+document.getElementById("typeSection").hidden = false;
+});
+
+document.getElementById("projectType").addEventListener("change",function(){
+resetQuestions();
+const serviceKey = document.getElementById("service").value;
+const questions = data[serviceKey]?.[this.value];
+if(!questions) return;
+
+const holder = document.getElementById("questions");
+questions.forEach((question,index)=>{
+const field = makeField(question,index);
+holder.appendChild(field.wrap);
+activeQuestions.push(field);
+});
+
+document.getElementById("questionsTitle").textContent =
+"04 — تفاصيل " + this.value;
+
+document.getElementById("questionsSection").hidden = false;
+});
+
+document.getElementById("reviewButton").addEventListener("click",function(){
+const form = document.getElementById("orderForm");
+const service = document.getElementById("service");
+const type = document.getElementById("projectType");
+const agree = document.getElementById("agree");
+
+if(!form.reportValidity()) return;
+if(!service.value || !type.value){
+alert("اختر الخدمة ونوع المشروع أولاً.");
+return;
+}
+if(activeQuestions.some(item=>!item.input.value.trim())){
+alert("يرجى الإجابة عن جميع أسئلة المشروع.");
+return;
+}
+if(!agree.checked){
+agree.focus();
+alert("يرجى الموافقة على تفاصيل الطلب.");
+return;
+}
+
+const output = document.getElementById("reviewContent");
+output.innerHTML = "";
+
+function addLine(title,value){
+const row = document.createElement("div");
+row.className = "review-line";
+const b = document.createElement("b");
+b.textContent = title;
+const span = document.createElement("span");
+span.textContent = value;
+row.append(b,span);
+output.appendChild(row);
+}
+
+addLine("اسم العميل",document.getElementById("customer").value);
+addLine("Discord",document.getElementById("discord").value);
+addLine("الخدمة",service.options[service.selectedIndex].text);
+addLine("نوع المشروع",type.value);
+
+activeQuestions.forEach(item=>{
+addLine(item.label,item.input.value);
+});
+
+const extra = document.getElementById("extra").value.trim();
+if(extra) addLine("إضافات وتفاصيل أخرى",extra);
+
+document.getElementById("reviewSection").hidden = false;
+document.getElementById("reviewSection").scrollIntoView({behavior:"smooth"});
+});
+
+document.getElementById("editButton").addEventListener("click",()=>{
+document.getElementById("reviewSection").hidden = true;
+document.getElementById("questionsSection").scrollIntoView({behavior:"smooth"});
+});
+
+});
+</script>
+</body>
+</html>
