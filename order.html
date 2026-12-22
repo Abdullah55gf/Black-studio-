@@ -2,690 +2,647 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#080808">
-    <meta name="description" content="اطلب خدمات BLACK STUDIO للتصميم وبرمجة Discord وتطوير المواقع.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>طلب خدمة | BLACK STUDIO</title>
 
-    <title>طلب خدمة | BLACK STUDIO</title>
+<style>
+:root {
+    --bg: #080808;
+    --panel: #111111;
+    --panel2: #171717;
+    --gold: #c5a45d;
+    --gold-light: #e4ca8b;
+    --text: #f3f0e9;
+    --muted: #99958c;
+    --border: rgba(197,164,93,.22);
+}
 
-    <link rel="stylesheet" href="style.css">
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
 
-    <style>
-        :root {
-            --order-bg: #080808;
-            --order-card: #111111;
-            --order-border: #29251d;
-            --order-gold: #c5a45d;
-            --order-light: #e4ca8b;
-            --order-muted: #a19b90;
-        }
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    line-height: 1.8;
+}
 
-        * {
-            box-sizing: border-box;
-        }
+a {
+    color: inherit;
+    text-decoration: none;
+}
 
-        body {
-            background: var(--order-bg);
-            color: #f5f2eb;
-        }
+header {
+    min-height: 75px;
+    padding: 15px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+}
 
-        .order-hero {
-            padding: 85px 20px 45px;
-            text-align: center;
-        }
+.logo {
+    color: var(--gold-light);
+    font-size: 19px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
 
-        .order-hero h1 {
-            font-size: clamp(30px, 5vw, 48px);
-            margin: 18px 0;
-        }
+.back {
+    color: var(--muted);
+    font-size: 13px;
+}
 
-        .order-hero h1 span {
-            color: var(--order-gold);
-        }
+.back:hover {
+    color: var(--gold-light);
+}
 
-        .order-hero p {
-            color: var(--order-muted);
-            line-height: 1.9;
-            max-width: 650px;
-            margin: auto;
-        }
+.container {
+    width: min(850px, 92%);
+    margin: 55px auto;
+}
 
-        .order-container {
-            width: min(900px, 92%);
-            margin: 0 auto 90px;
-        }
+.intro {
+    text-align: center;
+    margin-bottom: 35px;
+}
 
-        .order-card {
-            background: var(--order-card);
-            border: 1px solid var(--order-border);
-            border-radius: 16px;
-            padding: clamp(20px, 4vw, 38px);
-            margin-bottom: 22px;
-        }
+.intro .eyebrow {
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 3px;
+}
 
-        .order-card h2 {
-            font-size: 21px;
-            margin: 0 0 12px;
-        }
+h1 {
+    font-size: clamp(27px, 5vw, 42px);
+    margin: 10px 0;
+}
 
-        .order-card > p {
-            color: var(--order-muted);
-            line-height: 1.8;
-            margin-bottom: 25px;
-            font-size: 14px;
-        }
+.intro p {
+    color: var(--muted);
+    font-size: 14px;
+}
 
-        .form-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 20px;
-        }
+.card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 20px;
+}
 
-        .field {
-            display: flex;
-            flex-direction: column;
-            gap: 9px;
-            margin-bottom: 20px;
-        }
+.section-title {
+    color: var(--gold-light);
+    font-size: 18px;
+    margin-bottom: 20px;
+}
 
-        .field.full {
-            grid-column: 1 / -1;
-        }
+.field {
+    margin-bottom: 20px;
+}
 
-        .field label {
-            font-size: 14px;
-            color: #e8e1d3;
-            font-weight: 600;
-        }
+label {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 8px;
+    color: #e9e3d6;
+}
 
-        .required {
-            color: var(--order-gold);
-        }
+.required {
+    color: var(--gold);
+}
 
-        .optional {
-            color: var(--order-muted);
-            font-size: 12px;
-            font-weight: normal;
-        }
+input, select, textarea {
+    width: 100%;
+    background: var(--panel2);
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 13px;
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
 
-        .field input,
-        .field select,
-        .field textarea {
-            width: 100%;
-            background: #090909;
-            border: 1px solid #33302a;
-            border-radius: 8px;
-            color: #fff;
-            padding: 14px;
-            font-family: inherit;
-            font-size: 14px;
-            outline: none;
-            transition: border-color .2s;
-        }
+input:focus, select:focus, textarea:focus {
+    border-color: var(--gold);
+}
 
-        .field input:focus,
-        .field select:focus,
-        .field textarea:focus {
-            border-color: var(--order-gold);
-        }
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
 
-        .field textarea {
-            min-height: 110px;
-            resize: vertical;
-            line-height: 1.8;
-        }
+select option {
+    background: #171717;
+    color: white;
+}
 
-        .field select {
-            cursor: pointer;
-        }
+.hint {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 6px;
+}
 
-        .field select option {
-            background: #111;
-        }
+.service-panel {
+    display: none;
+}
 
-        .field small {
-            color: var(--order-muted);
-            font-size: 12px;
-            line-height: 1.7;
-        }
+.service-panel.active {
+    display: block;
+    animation: appear .3s ease;
+}
 
-        .service-panel {
-            display: none;
-        }
+@keyframes appear {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
 
-        .service-panel.active {
-            display: block;
-        }
+.notice {
+    border-right: 3px solid var(--gold);
+    background: rgba(197,164,93,.07);
+    padding: 14px;
+    color: #c9c2b5;
+    font-size: 12px;
+    border-radius: 5px;
+    margin: 20px 0;
+}
 
-        .subheading {
-            color: var(--order-gold);
-            font-size: 15px;
-            margin: 28px 0 18px;
-            padding-bottom: 10px;
-            border-bottom: 1px solid var(--order-border);
-        }
+.check-row {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 12px;
+    color: #c9c2b5;
+}
 
-        .notice {
-            border: 1px solid #57472a;
-            background: rgba(197, 164, 93, .07);
-            padding: 18px;
-            border-radius: 10px;
-            color: #d7c8a7;
-            font-size: 13px;
-            line-height: 1.9;
-            margin: 20px 0;
-        }
+.check-row input {
+    width: 17px;
+    height: 17px;
+    margin-top: 5px;
+    accent-color: var(--gold);
+}
 
-        .order-button {
-            background: var(--order-gold);
-            color: #080808;
-            border: none;
-            border-radius: 8px;
-            padding: 15px 25px;
-            font-family: inherit;
-            font-size: 15px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: .2s;
-        }
+button {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+    border-radius: 8px;
+    padding: 13px 22px;
+}
 
-        .order-button:hover {
-            background: var(--order-light);
-            transform: translateY(-2px);
-        }
+.primary {
+    background: var(--gold);
+    color: #080808;
+    font-weight: bold;
+}
 
-        .secondary-order-button {
-            background: transparent;
-            color: var(--order-gold);
-            border: 1px solid var(--order-gold);
-            border-radius: 8px;
-            padding: 13px 22px;
-            font-family: inherit;
-            cursor: pointer;
-        }
+.primary:hover {
+    background: var(--gold-light);
+}
 
-        .button-row {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-            margin-top: 25px;
-        }
+.secondary {
+    background: #242424;
+    color: white;
+    border: 1px solid #444;
+}
 
-        .review-box {
-            display: none;
-            margin-top: 25px;
-            border-top: 1px solid var(--order-border);
-            padding-top: 25px;
-        }
+.actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 22px;
+}
 
-        .review-box.active {
-            display: block;
-        }
+#review {
+    display: none;
+}
 
-        .review-box h3 {
-            color: var(--order-gold);
-            margin-bottom: 15px;
-        }
+#review.show {
+    display: block;
+}
 
-        .review-content {
-            white-space: pre-wrap;
-            line-height: 2;
-            color: #ddd5c5;
-            background: #090909;
-            border: 1px solid var(--order-border);
-            padding: 18px;
-            border-radius: 8px;
-            font-size: 13px;
-            overflow-wrap: anywhere;
-        }
+.review-item {
+    padding: 12px 0;
+    border-bottom: 1px solid #292929;
+}
 
-        .review-status {
-            color: var(--order-muted);
-            font-size: 13px;
-            line-height: 1.8;
-            margin-top: 15px;
-        }
+.review-item strong {
+    color: var(--gold-light);
+    display: block;
+    font-size: 12px;
+}
 
-        .hidden {
-            display: none !important;
-        }
+.review-item span {
+    font-size: 14px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
 
-        footer {
-            text-align: center;
-        }
+.footer-note {
+    text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+    margin: 30px 0;
+}
 
-        @media (max-width: 650px) {
-            .form-grid {
-                grid-template-columns: 1fr;
-                gap: 0;
-            }
+@media(max-width:600px) {
+    header {
+        padding: 15px 5%;
+    }
 
-            .order-hero {
-                padding-top: 55px;
-            }
+    .container {
+        margin: 35px auto;
+    }
 
-            .order-card {
-                padding: 22px 17px;
-            }
+    .card {
+        padding: 18px;
+    }
 
-            .button-row {
-                flex-direction: column;
-            }
-
-            .button-row button {
-                width: 100%;
-            }
-        }
-    </style>
+    .actions button {
+        width: 100%;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <!-- HEADER -->
-    <header>
-        <a href="index.html#home" class="logo">
-            BLACK <span>STUDIO</span>
-        </a>
-
-        <nav>
-            <a href="index.html#home">الرئيسية</a>
-            <a href="index.html#services">خدماتنا</a>
-            <a href="index.html#work">أعمالنا</a>
-            <a href="index.html#about">من نحن</a>
-        </nav>
-
-        <a href="index.html" class="header-button">
-            العودة للموقع
-        </a>
-    </header>
-
-
-    <!-- PAGE INTRO -->
-    <section class="order-hero">
-
-        <span class="section-label">START YOUR PROJECT</span>
-
-        <h1>
-            اطلب خدمتك من
-            <span>BLACK STUDIO</span>
-        </h1>
-
-        <p>
-            أخبرنا بالتفاصيل والمتطلبات التي تحتاجها،
-            وسنراجع طلبك ونحدد مستوى العمل والسعر
-            المناسب قبل البدء بالتنفيذ.
-        </p>
-
-    </section>
-
-
-    <!-- ORDER FORM -->
-    <main class="order-container">
-
-        <form id="orderForm">
-
-            <!-- CUSTOMER INFORMATION -->
-            <section class="order-card">
-
-                <h2>01. معلومات العميل</h2>
-
-                <p>
-                    أدخل معلومات التواصل حتى نتمكن من
-                    معرفة صاحب الطلب ومتابعته.
-                </p>
-
-                <div class="form-grid">
-
-                    <div class="field">
-                        <label for="customerName">
-                            الاسم <span class="required">*</span>
-                        </label>
-
-                        <input
-                            id="customerName"
-                            name="customerName"
-                            type="text"
-                            placeholder="اكتب اسمك"
-                            required
-                        >
-                    </div>
-
-                    <div class="field">
-                        <label for="discordName">
-                            اسم المستخدم في Discord
-                            <span class="required">*</span>
-                        </label>
-
-                        <input
-                            id="discordName"
-                            name="discordName"
-                            type="text"
-                            placeholder="username"
-                            required
-                        >
-                    </div>
-
-                </div>
-
-            </section>
-
-
-            <!-- SERVICE SELECTION -->
-            <section class="order-card">
-
-                <h2>02. اختيار الخدمة</h2>
-
-                <p>
-                    اختر الخدمة التي تريد طلبها حتى تظهر
-                    لك الأسئلة الخاصة بها.
-                </p>
-
-                <div class="field">
-
-                    <label for="serviceType">
-                        الخدمة المطلوبة
-                        <span class="required">*</span>
-                    </label>
-
-                    <select id="serviceType" name="serviceType" required>
-
-                        <option value="">اختر الخدمة</option>
-
-                        <option value="التصميم الإبداعي">
-                            التصميم الإبداعي
-                        </option>
-
-                        <option value="إنشاء وتجهيز سيرفر Discord">
-                            إنشاء وتجهيز سيرفر Discord
-                        </option>
-
-                        <option value="برمجة بوتات Discord">
-                            برمجة بوتات Discord
-                        </option>
-
-                        <option value="تطوير المواقع">
-                            تطوير المواقع
-                        </option>
-
-                    </select>
-
-                </div>
-
-            </section>
-
-
-            <!-- DESIGN SERVICE -->
-            <section class="order-card service-panel" id="designPanel">
-
-                <h2>03. تفاصيل التصميم</h2>
-
-                <p>
-                    حدد نوع التصميم والنتيجة التي تريد الوصول إليها.
-                </p>
-
-                <div class="field">
-
-                    <label for="designType">
-                        ما نوع التصميم المطلوب؟
-                        <span class="required">*</span>
-                    </label>
-
-                    <select id="designType" name="designType" required disabled>
-                        <option value="">اختر نوع التصميم</option>
-                        <option>شعار (Logo)</option>
-                        <option>هوية بصرية متكاملة</option>
-                        <option>بنر أو غلاف</option>
-                        <option>صورة أو تصميم إعلاني</option>
-                        <option>تصاميم وسائل التواصل</option>
-                        <option>مجموعة تصاميم متنوعة</option>
-                        <option>نوع آخر</option>
-                    </select>
-
-                </div>
-
-                <div class="form-grid">
-
-                    <div class="field">
-                        <label for="designPurpose">
-                            ما الغرض من التصميم؟
-                            <span class="required">*</span>
-                        </label>
-
-                        <input
-                            id="designPurpose"
-                            name="designPurpose"
-                            placeholder="مثلاً: شعار لمتجر"
-                            required
-                            disabled
-                        >
-                    </div>
-
-                    <div class="field">
-                        <label for="designQuantity">
-                            عدد التصاميم المطلوبة
-                            <span class="required">*</span>
-                        </label>
-
-                        <input
-                            id="designQuantity"
-                            name="designQuantity"
-                            placeholder="مثلاً: 3 تصاميم"
-                            required
-                            disabled
-                        >
-                    </div>
-
-                </div>
-
-                <div class="field">
-                    <label for="designStyle">
-                        ما الأسلوب أو الشكل الذي تفضله؟
-                        <span class="required">*</span>
-                    </label>
-
-                    <textarea
-                        id="designStyle"
-                        name="designStyle"
-                        placeholder="اشرح لنا الشكل والأجواء التي تريدها..."
-                        required
-                        disabled
-                    ></textarea>
-                </div>
-
-                <div class="field">
-                    <label for="designColors">
-                        الألوان المطلوبة
-                        <span class="required">*</span>
-                    </label>
-
-                    <input
-                        id="designColors"
-                        name="designColors"
-                        placeholder="مثلاً: أسود وذهبي"
-                        required
-                        disabled
-                    >
-                </div>
-
-                <div class="field">
-                    <label for="designText">
-                        هل يوجد نص أو اسم يجب وضعه في التصميم؟
-                        <span class="required">*</span>
-                    </label>
-
-                    <textarea
-                        id="designText"
-                        name="designText"
-                        placeholder="اكتب النص المطلوب، أو اكتب: لا يوجد"
-                        required
-                        disabled
-                    ></textarea>
-                </div>
-
-                <div class="field">
-                    <label for="designSize">
-                        المقاسات أو المنصة المستهدفة
-                        <span class="required">*</span>
-                    </label>
-
-                    <input
-                        id="designSize"
-                        name="designSize"
-                        placeholder="مثلاً: Discord أو Instagram أو مقاس محدد"
-                        required
-                        disabled
-                    >
-                </div>
-
-                <div class="field">
-                    <label for="designReferences">
-                        هل لديك أمثلة أو مراجع للشكل المطلوب؟
-                        <span class="required">*</span>
-                    </label>
-
-                    <textarea
-                        id="designReferences"
-                        name="designReferences"
-                        placeholder="اكتب روابط أو أوصافاً للأمثلة، أو اكتب: لا يوجد"
-                        required
-                        disabled
-                    ></textarea>
-                </div>
-
-            </section>
-
-
-            <!-- DISCORD SERVER SERVICE -->
-            <section class="order-card service-panel" id="serverPanel">
-
-                <h2>03. تفاصيل سيرفر Discord</h2>
-
-                <p>
-                    اذكر جميع الأقسام والأنظمة والخصائص
-                    التي تريد تجهيزها داخل السيرفر.
-                </p>
-
-                <div class="form-grid">
-
-                    <div class="field">
-                        <label for="serverType">
-                            نوع السيرفر
-                            <span class="required">*</span>
-                        </label>
-
-                        <select id="serverType" required disabled>
-                            <option value="">اختر النوع</option>
-                            <option>Shop - متجر</option>
-                            <option>Community - مجتمع</option>
-                            <option>Gaming - ألعاب</option>
-                            <option>نوع آخر</option>
-                        </select>
-                    </div>
-
-                    <div class="field">
-                        <label for="serverStatus">
-                            هل السيرفر جديد أم موجود؟
-                            <span class="required">*</span>
-                        </label>
-
-                        <select id="serverStatus" required disabled>
-                            <option value="">اختر</option>
-                            <option>سيرفر جديد من الصفر</option>
-                            <option>سيرفر موجود يحتاج تجهيزاً</option>
-                        </select>
-                    </div>
-
-                </div>
-
-                <div class="field">
-                    <label for="serverRooms">
-                        الرومات والأقسام المطلوبة
-                        <span class="required">*</span>
-                    </label>
-
-                    <textarea
-                        id="serverRooms"
-                        required
-                        disabled
-                        placeholder="اذكر الأقسام والرومات وأسماءها إن أمكن..."
-                    ></textarea>
-                </div>
-
-                <div class="field">
-                    <label for="serverRoles">
-                        الرتب والصلاحيات المطلوبة
-                        <span class="required">*</span>
-                    </label>
-
-                    <textarea
-                        id="serverRoles"
-                        required
-                        disabled
-                        placeholder="اذكر الرتب وأسماءها ومستويات الإدارة وصلاحياتها..."
-                    ></textarea>
-                </div>
-
-                <div class="field">
-                    <label for="serverMessages">
-                        الرسائل والتنسيقات المطلوبة
-                        <span class="required">*</span>
-                    </label>
-
-                    <textarea
-                        id="serverMessages"
-                        required
-                        disabled
-                        placeholder="ترحيب، قوانين، إعلانات، تعليمات، رسائل التذاكر..."
-                    ></textarea>
-                </div>
-
-                <h3 class="subheading">الأنظمة والبوتات المطلوبة</h3>
-
-                <div class="field">
-                    <label for="serverTickets">
-                        هل تريد نظام تذاكر؟
-                        <span class="required">*</span>
-                    </label>
-
-                    <select id="serverTickets" required disabled>
-                        <option value="">اختر</option>
-                        <option>نعم</option>
-                        <option>لا</option>
-                    </select>
-                </div>
-
-                <div class="field">
-                    <label for="serverOrders">
-                        هل تريد نظام طلبات أو شراء؟
-                        <span class="required">*</span>
-                    </label>
-
-                    <select id="serverOrders" required disabled>
-                        <option value="">اختر</option>
-                        <option>نعم</option>
-                        <option>لا</option>
-                    </select>
-                </div>
-
-                <div class="field">
-                    <label for="serverModeration">
-                        هل تريد نظام إدارة ومراقبة؟
-                        <span class="required">*</span>
-                    </label>
-
-                    <select id="serverModeration" required disabled>
-                        <option value="">اختر</option>
-                        <option>نعم</option>
-                        <option>لا</option>
-                    </select>
-
-                    <small>
-                        مثل التحذيرات، الحظر، Timeout، وسجلات الإدارة.
-                    </small>
-                </div>
-
-                <div class="field">
-                    <label for="serverOtherBots">
-                        هل تحتاج بوتات أو أنظمة أخرى؟
-                        <span 
+<header>
+    <a class="logo" href="index.html">BLACK STUDIO</a>
+    <a class="back" href="index.html">العودة للموقع ←</a>
+</header>
+
+<main class="container">
+
+    <div class="intro">
+        <div class="eyebrow">LET'S BUILD SOMETHING GREAT</div>
+        <h1>ابدأ مشروعك معنا</h1>
+        <p>أخبرنا بتفاصيل مشروعك لنتمكن من فهم احتياجاتك وتحديد التكلفة المناسبة.</p>
+    </div>
+
+    <form id="orderForm">
+
+        <section class="card">
+            <h2 class="section-title">01 — معلومات العميل</h2>
+
+            <div class="field">
+                <label for="clientName">الاسم <span class="required">*</span></label>
+                <input id="clientName" name="clientName" required
+                    placeholder="اكتب اسمك">
+            </div>
+
+            <div class="field">
+                <label for="discord">اسم المستخدم في Discord <span class="required">*</span></label>
+                <input id="discord" name="discord" required
+                    placeholder="مثال: username">
+            </div>
+        </section>
+
+        <section class="card">
+            <h2 class="section-title">02 — اختر الخدمة</h2>
+
+            <div class="field">
+                <label for="service">ما الخدمة التي تحتاجها؟ <span class="required">*</span></label>
+
+                <select id="service" name="service" required>
+                    <option value="">اختر الخدمة المناسبة</option>
+                    <option value="تصاميم Discord والهوية البصرية">تصاميم Discord والهوية البصرية</option>
+                    <option value="إنشاء وتجهيز سيرفرات Discord">إنشاء وتجهيز سيرفرات Discord</option>
+                    <option value="برمجة بوتات Discord">برمجة بوتات Discord</option>
+                    <option value="تطوير المواقع">تطوير المواقع</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- DESIGN -->
+
+        <section class="card service-panel" id="designPanel">
+            <h2 class="section-title">03 — تفاصيل التصميم</h2>
+
+            <div class="field">
+                <label>ما نوع التصميم المطلوب؟ <span class="required">*</span></label>
+                <select name="designType" required>
+                    <option value="">اختر نوع التصميم</option>
+                    <option>شعار سيرفر Discord</option>
+                    <option>بنر سيرفر Discord</option>
+                    <option>صورة بروفايل</option>
+                    <option>بنر شخصي</option>
+                    <option>تصميم إعلان</option>
+                    <option>تصميم منتجات أو متجر</option>
+                    <option>هوية بصرية متكاملة</option>
+                    <option>تصميم آخر</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>أين سيُستخدم التصميم؟ <span class="required">*</span></label>
+                <select name="designPlatform" required>
+                    <option value="">اختر المنصة أو الاستخدام</option>
+                    <option>Discord</option>
+                    <option>مواقع التواصل الاجتماعي</option>
+                    <option>موقع إلكتروني</option>
+                    <option>متجر إلكتروني</option>
+                    <option>استخدامات متعددة</option>
+                    <option>غير ذلك</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>كم عدد التصاميم المطلوبة؟ <span class="required">*</span></label>
+                <input name="designCount" required placeholder="مثال: شعار واحد وبنر واحد">
+            </div>
+
+            <div class="field">
+                <label>ما الأسلوب الذي تفضله؟</label>
+                <select name="designStyle">
+                    <option value="">اختر الأسلوب</option>
+                    <option>فخم واحترافي</option>
+                    <option>بسيط وهادئ</option>
+                    <option>داكن وعصري</option>
+                    <option>ملون وحيوي</option>
+                    <option>تقني ومستقبلي</option>
+                    <option>لدي أسلوب خاص</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>الألوان المطلوبة</label>
+                <input name="designColors" placeholder="مثال: أسود وذهبي">
+            </div>
+
+            <div class="field">
+                <label>النصوص أو الأسماء التي يجب أن تظهر في التصميم</label>
+                <textarea name="designText" placeholder="اكتب النصوص المطلوبة أو اكتب: لا يوجد"></textarea>
+            </div>
+
+            <div class="field">
+                <label>هل لديك أمثلة أو مراجع للتصميم؟</label>
+                <textarea name="designReference" placeholder="يمكنك وضع روابط لأمثلة أو شرح فكرتك"></textarea>
+            </div>
+        </section>
+
+        <!-- SERVER -->
+
+        <section class="card service-panel" id="serverPanel">
+            <h2 class="section-title">03 — تفاصيل السيرفر</h2>
+
+            <div class="field">
+                <label>ما نوع السيرفر؟ <span class="required">*</span></label>
+                <select name="serverType" required>
+                    <option value="">اختر النوع</option>
+                    <option>Shop — متجر</option>
+                    <option>Community — مجتمع</option>
+                    <option>Gaming — ألعاب</option>
+                    <option>سيرفر خاص أو شخصي</option>
+                    <option>نوع آخر</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>هل السيرفر جديد أم موجود مسبقاً؟ <span class="required">*</span></label>
+                <select name="serverStatus" required>
+                    <option value="">اختر الحالة</option>
+                    <option>سيرفر جديد من الصفر</option>
+                    <option>سيرفر موجود يحتاج إلى إعادة تنظيم</option>
+                    <option>سيرفر موجود يحتاج إلى تطوير</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>ما الأقسام والرومات التي تحتاجها؟ <span class="required">*</span></label>
+                <textarea name="serverRooms" required placeholder="اذكر الأقسام والرومات المطلوبة بالتفصيل"></textarea>
+            </div>
+
+            <div class="field">
+                <label>ما الرتب والصلاحيات المطلوبة؟</label>
+                <textarea name="serverRoles" placeholder="اذكر الرتب ومستويات الإدارة وصلاحيات كل رتبة"></textarea>
+            </div>
+
+            <div class="field">
+                <label>هل تحتاج إلى رسائل جاهزة داخل السيرفر؟</label>
+                <textarea name="serverMessages" placeholder="مثل الترحيب والقوانين والإعلانات والتعليمات"></textarea>
+            </div>
+
+            <div class="field">
+                <label>هل تحتاج إلى نظام تذاكر؟</label>
+                <select name="serverTickets">
+                    <option value="">اختر</option>
+                    <option>نعم، نظام تذاكر للدعم</option>
+                    <option>نعم، نظام تذاكر للشراء والطلبات</option>
+                    <option>نعم، أكثر من نوع</option>
+                    <option>لا</option>
+                    <option>أحتاج إلى اقتراح مناسب</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>هل تحتاج إلى نظام طلبات أو شراء؟</label>
+                <textarea name="serverOrders" placeholder="اشرح طريقة الطلب والشراء التي تريدها أو اكتب: لا أحتاج"></textarea>
+            </div>
+
+            <div class="field">
+                <label>هل تحتاج إلى أنظمة إدارة ومراقبة؟</label>
+                <textarea name="serverModeration" placeholder="مثل التحذيرات والحظر والسجلات ومراقبة الإدارة"></textarea>
+            </div>
+
+            <div class="field">
+                <label>هل تحتاج إلى بوتات أو أنظمة إضافية؟</label>
+                <textarea name="serverBots" placeholder="اذكر أي بوتات أو خصائص تريد إضافتها"></textarea>
+            </div>
+        </section>
+
+        <!-- BOT -->
+
+        <section class="card service-panel" id="botPanel">
+            <h2 class="section-title">03 — تفاصيل البوت</h2>
+
+            <div class="field">
+                <label>ما نوع البوت المطلوب؟ <span class="required">*</span></label>
+                <select name="botType" required>
+                    <option value="">اختر نوع البوت</option>
+                    <option>بوت إدارة وحماية</option>
+                    <option>بوت تذاكر</option>
+                    <option>بوت متجر وطلبات</option>
+                    <option>بوت اقتصاد ونقاط</option>
+                    <option>بوت ألعاب وترفيه</option>
+                    <option>بوت متعدد الوظائف</option>
+                    <option>نوع آخر</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>هل تريد بوتاً جديداً أم تعديلاً على بوت موجود؟ <span class="required">*</span></label>
+                <select name="botStatus" required>
+                    <option value="">اختر</option>
+                    <option>برمجة بوت جديد</option>
+                    <option>تطوير بوت موجود</option>
+                    <option>إصلاح مشاكل بوت موجود</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>ما الأوامر التي تحتاجها؟ <span class="required">*</span></label>
+                <textarea name="botCommands" required placeholder="اكتب أسماء الأوامر ووظيفة كل أمر"></textarea>
+            </div>
+
+            <div class="field">
+                <label>ما الخصائص والأنظمة المطلوبة؟ <span class="required">*</span></label>
+                <textarea name="botFeatures" required placeholder="اشرح الوظائف التي تريد أن ينفذها البوت"></textarea>
+            </div>
+
+            <div class="field">
+                <label>ما الصلاحيات المطلوبة للبوت؟</label>
+                <textarea name="botPermissions" placeholder="مثلاً: الإدارة، الحظر، إدارة الرتب، إرسال الرسائل"></textarea>
+            </div>
+
+            <div class="field">
+                <label>هل البوت مخصص لسيرفر معين؟</label>
+                <select name="botServer">
+                    <option value="">اختر</option>
+                    <option>نعم، لسيرفري فقط</option>
+                    <option>لا، أريده عاماً لعدة سيرفرات</option>
+                    <option>لم أحدد بعد</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>هل توجد متطلبات تقنية أخرى؟</label>
+                <textarea name="botTechnical" placeholder="اذكر أي تفاصيل إضافية أو قيود تقنية"></textarea>
+            </div>
+        </section>
+
+        <!-- WEBSITE -->
+
+        <section class="card service-panel" id="websitePanel">
+            <h2 class="section-title">03 — تفاصيل الموقع</h2>
+
+            <div class="field">
+                <label>ما نوع الموقع المطلوب؟ <span class="required">*</span></label>
+                <select name="websiteType" required>
+                    <option value="">اختر نوع الموقع</option>
+                    <option>موقع تعريفي لشركة أو مشروع</option>
+                    <option>موقع متجر إلكتروني</option>
+                    <option>موقع خدمات وطلبات</option>
+                    <option>موقع شخصي أو معرض أعمال</option>
+                    <option>لوحة تحكم أو نظام ويب</option>
+                    <option>نوع آخر</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>هل الموقع جديد أم موجود مسبقاً؟ <span class="required">*</span></label>
+                <select name="websiteStatus" required>
+                    <option value="">اختر الحالة</option>
+                    <option>إنشاء موقع جديد</option>
+                    <option>تطوير موقع موجود</option>
+                    <option>إعادة تصميم موقع موجود</option>
+                    <option>إصلاح مشاكل موقع</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>ما الصفحات التي تحتاجها؟ <span class="required">*</span></label>
+                <textarea name="websitePages" required placeholder="مثال: الرئيسية، الخدمات، من نحن، تواصل معنا"></textarea>
+            </div>
+
+            <div class="field">
+                <label>كيف تتخيل تصميم الموقع؟</label>
+                <textarea name="websiteDesign" placeholder="اشرح الألوان والأسلوب والشكل الذي تفضله"></textarea>
+            </div>
+
+            <div class="field">
+                <label>ما الوظائف التي تريدها داخل الموقع؟ <span class="required">*</span></label>
+                <textarea name="websiteFunctions" required placeholder="مثال: تسجيل حسابات، طلب خدمات، بحث، لوحة مستخدم"></textarea>
+            </div>
+
+            <div class="field">
+                <label>هل تحتاج إلى لوحة إدارة وقاعدة بيانات؟</label>
+                <select name="websiteAdmin">
+                    <option value="">اختر</option>
+                    <option>نعم، لوحة إدارة وقاعدة بيانات</option>
+                    <option>لوحة إدارة فقط</option>
+                    <option>قاعدة بيانات فقط</option>
+                    <option>لا أحتاج</option>
+                    <option>أحتاج إلى اقتراح مناسب</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>هل يحتاج الموقع إلى نظام دفع؟</label>
+                <select name="websitePayment">
+                    <option value="">اختر</option>
+                    <option>نعم</option>
+                    <option>لا</option>
+                    <option>لاحقاً</option>
+                    <option>أحتاج إلى استشارة</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>هل لديك نطاق أو استضافة حالياً؟</label>
+                <select name="websiteHosting">
+                    <option value="">اختر</option>
+                    <option>نعم، لدي نطاق واستضافة</option>
+                    <option>لدي نطاق فقط</option>
+                    <option>لدي استضافة فقط</option>
+                    <option>لا أملك أياً منهما</option>
+                    <option>لا أعرف ما أحتاج إليه</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>هل توجد متطلبات تقنية أخرى؟</label>
+                <textarea name="websiteTechnical" placeholder="اكتب أي تفاصيل أو تقنيات تريد استخدامها"></textarea>
+            </div>
+        </section>
+
+        <!-- ADDITIONAL DETAILS -->
+
+        <section class="card" id="extraSection" style="display:none">
+            <h2 class="section-title">04 — إضافات وتفاصيل أخرى</h2>
+
+            <div class="field">
+                <label for="extraDetails">هل لديك أي متطلبات إضافية؟</label>
+                <textarea id="extraDetails" name="extraDetails"
+                    placeholder="اكتب أي شيء لم تتمكن من ذكره في الأسئلة السابقة..."></textarea>
+                <p class="hint">هذا الحقل اختياري، ويمكنك تركه فارغاً.</p>
+            </div>
+
+            <div class="notice">
+                يرجى التأكد من ذكر جميع الميزات والمتطلبات التي تريدها.
+                أي ميزة لم يتم ذكرها في الطلب لن تكون مشمولة ضمن العمل المتفق عليه،
+                ويمكن طلب إضافتها لاحقاً مقابل تكلفة إضافية.
+            </div>
+
+            <label class="check-row">
+                <input type="checkbox" id="agreeDetails" required>
+                <span>أؤكد أنني راجعت التفاصيل، وأوافق على أن يتم تحديد السعر بعد مراجعة الطلب.</span>
+            </label>
+        </section>
+
+        <div class="actions">
+            <button type="button" class="primary" id="reviewButton">
+                مراجعة الطلب
+            </button>
+        </div>
+
+    </form>
+
+    <section class="card" id="review">
+        <h2 class="section-title">مراجعة طلبك</h2>
+        <div id="reviewContent"></div>
+
+        <div class="notice">
+            هذه مراجعة محلية فقط. لم يتم إرسال الطلب أو حفظه بعد.
+            سيتم تفعيل الإرسال بعد ربط الموقع بنظام استقبال الطلبات.
+        </div>
+
+        <div class="actions">
+            <button type="button" class="secondary" id="editButton">
